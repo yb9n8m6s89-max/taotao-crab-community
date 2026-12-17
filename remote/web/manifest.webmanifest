@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "小螃蟹",
+  "short_name": "小螃蟹",
+  "lang": "zh-CN",
+  "description": "把电脑上的小螃蟹装进口袋里，随时接着聊。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f1f1d",
+  "theme_color": "#1f1f1d",
+  "icons": [
+    { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

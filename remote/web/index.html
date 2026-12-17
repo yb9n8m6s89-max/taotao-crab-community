@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss:; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1f1f1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="小螃蟹">
+  <meta name="description" content="带上小螃蟹，随时接着聊。">
+  <meta name="referrer" content="same-origin">
+  <title>小螃蟹</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./vendor/image-viewer.css?v=20261211-f69ddb53a9">
+  <link rel="stylesheet" href="./style.css?v=20261212-desk-487f5c22bc">
+  <link rel="stylesheet" href="./mobile-controls.css?v=20261206-i18n-sync">
+  <link rel="stylesheet" href="./voice.css?v=20261206-i18n-sync">
+  <script defer src="./i18n/zh.js?v=20261214-community-f0d85db51b"></script>
+  <script defer src="./i18n/en.js?v=20261214-community-cd4ea012b0"></script>
+  <script defer src="./i18n/index.js?v=20261206-i18n-sync"></script>
+  <script defer src="./vendor/icons.js?v=20261214-community-4b53ecded4"></script>
+  <script defer src="./vendor/logos.js?v=20261214-community-db4884b66b"></script>
+  <script defer src="./vendor/marked.umd.js?v=20261206-i18n-sync"></script>
+  <script defer src="./vendor/purify.min.js?v=20261214-community-a13be6d8a4"></script>
+  <script defer src="./vendor/highlight.min.js?v=20261206-i18n-sync"></script>
+  <script defer src="./transport.js?v=20261206-i18n-sync"></script>
+  <script defer src="./download-client.js?v=20261206-i18n-sync"></script>
+  <script defer src="./upload-client.js?v=20261211-group-76fe70b3ff"></script>
+  <script defer src="./workspace.js?v=20261210-group-web1"></script>
+  <script defer src="./reliable-requests.js?v=20261206-i18n-sync"></script>
+  <script defer src="./image-policy.js?v=20261206-i18n-sync"></script>
+  <script defer src="./mobile-tools.js?v=20261206-i18n-sync"></script>
+  <script defer src="./mobile-management.js?v=20261206-i18n-sync"></script>
+  <script defer src="./speech-text.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-speech.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-client.js?v=20261206-i18n-sync"></script>
+  <script defer src="./vendor/voice-stream-source.js?v=20261206-i18n-sync"></script>
+  <script defer src="./vendor/voice-media.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-audio-client.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-audio-flow.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-reply-stream.js?v=20261206-i18n-sync"></script>
+  <script defer src="./vendor/voice-orb.js?v=20261206-i18n-sync"></script>
+  <script defer src="./voice-panel.js?v=20261206-i18n-sync"></script>
+  <link rel="stylesheet" href="./vendor/group-chat.css?v=20261214-group-1fa07fb9eb">
+  <script defer src="./vendor/group-chat.js?v=20261214-group-1f170f2b58"></script>
+  <link rel="stylesheet" href="./vendor/workbench.css?v=20261213-review-5c9aac1367">
+  <script defer src="./vendor/workbench.js?v=20261213-review-c6558de01c"></script>
+  <script defer src="./group-chat-client.js?v=20261213-review-a40ec2b3a9"></script>
+  <script defer src="./desktop-panels.js?v=20261214-community-20aa295239"></script>
+  <script defer src="./vendor/image-viewer.js?v=20261213-review-6f8e33ba36"></script>
+  <script defer src="./app.js?v=20261214-community-be2649555d"></script>
+</head>
+<body>
+  <div id="boot" role="status">正在唤醒小螃蟹…</div>
+  <main id="login" hidden>
+    <button class="icon-btn login-theme" data-theme-cycle aria-label="切换外观"></button>
+    <div class="login-card">
+      <div class="login-crab" data-crab="hello" aria-hidden="true"></div>
+      <p class="eyebrow">小螃蟹</p>
+      <h1>欢迎回来。</h1>
+      <p class="login-intro">把电脑上的小螃蟹，<br>装进口袋里。</p>
+      <form id="login-form">
+        <label for="password">连接密码</label>
+        <div class="password-field">
+          <input id="password" type="password" name="password" autocomplete="current-password" placeholder="输入你的连接密码" required>
+          <button id="show-password" type="button" class="icon-btn" aria-label="显示密码" aria-pressed="false" data-icon="eye"></button>
+        </div>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button id="login-submit" class="btn primary" type="submit">连接小螃蟹 <span data-icon="send"></span></button>
+        <p class="login-note"><span data-icon="shield"></span>安全记住登录，30 天内不用重复输入</p>
+      </form>
+    </div>
+    <p class="login-footer">熟悉的小螃蟹，随时接着聊。</p>
+  </main>
+
+  <div id="shell" hidden>
+    <header class="topbar">
+      <span class="brand-crab" data-crab="" aria-hidden="true"></span>
+      <div class="brand"><strong>小螃蟹 <span class="brand-tag">社区版 Beta</span></strong><span id="connection" role="status"><i class="online-dot"></i><span>正在连接</span></span></div>
+      <span id="netguard-badge" class="netguard-badge" hidden></span>
+      <span id="demo-badge" class="demo-badge" hidden>演示</span>
+      <button id="menu" class="icon-btn" aria-label="打开对话菜单" aria-controls="drawer" aria-expanded="false"><span data-icon="sidebar"></span><span id="task-count" hidden></span></button>
+    </header>
+    <div id="connection-banner" class="connection-banner" role="status" hidden></div>
+    <div class="chat-heading"><button id="desk-expand-btn" class="icon-btn desk-expand-btn" type="button" aria-label="展开侧栏" data-icon="sidebar"></button><div><span id="chat-title">新对话</span><span id="chat-model"></span></div><div class="reading-actions"><button id="jump-top" class="icon-btn" aria-label="回到顶部" title="回到顶部" data-icon="chevronDown"></button><button id="previous-user" class="icon-btn" aria-label="上一条我的消息" title="上一条我的消息" data-icon="arrowLeft"></button><button id="new-chat-top" class="icon-btn" aria-label="新对话" data-icon="newChat"></button></div></div>
+    <main id="chat-scroll" tabindex="0" aria-label="对话内容">
+      <div id="thread"></div>
+    </main>
+    <div id="composer-area">
+      <button id="jump-bottom" class="jump-bottom" aria-label="查看最新消息" hidden><span data-icon="chevronDown"></span>最新消息</button>
+      <div id="live-status" class="live-status" role="status" aria-live="off" hidden>
+        <span data-crab="working" aria-hidden="true"></span>
+        <div class="live-info"><div class="live-phase"><span class="phase-logo"></span><span class="verb"></span></div><span class="meta"></span></div>
+        <button id="live-stop" class="icon-btn" aria-label="中断当前任务" data-icon="stop"></button>
+      </div>
+      <button id="permission-reminder" class="permission-reminder" hidden><span data-icon="shield"></span><span>有一个操作需要你确认</span><span data-icon="chevronRight"></span></button>
+      <details id="todo-dock" hidden><summary></summary><ul class="todos"></ul></details>
+      <form id="composer" class="composer">
+        <div id="quick-replies" class="quick-replies" aria-label="快捷回复，填入草稿" hidden></div>
+        <div id="mention-popup" class="composer-popup" role="listbox" aria-label="提及扩展、助手、技能、子代理或文件" hidden></div>
+        <div id="attachments" class="attachments" aria-label="待发送的附件" hidden></div>
+        <label class="sr-only" for="message">给小螃蟹的消息</label>
+        <textarea id="message" rows="1" placeholder="今天想做点什么？" enterkeyhint="enter" aria-describedby="composer-hint" aria-controls="mention-popup" aria-expanded="false" aria-autocomplete="list"></textarea>
+        <input id="image-input" type="file" accept="image/*" multiple hidden>
+        <input id="file-input" type="file" multiple hidden>
+        <div class="composer-bottom">
+          <div class="composer-tools">
+            <button id="attach" class="icon-btn" type="button" aria-label="添加附件" title="添加照片、截图或文件" aria-haspopup="menu" aria-expanded="false" aria-controls="attach-menu" data-icon="paperclip"></button>
+            <button id="mic" class="icon-btn" type="button" aria-label="语音输入" title="语音输入" aria-pressed="false" data-icon="mic"></button>
+            <button id="pill-model" class="pill" type="button" aria-haspopup="dialog" aria-controls="option-menu" aria-expanded="false"></button>
+            <button id="pill-effort" class="pill" type="button" aria-haspopup="dialog" aria-controls="option-menu" aria-expanded="false"></button>
+            <button id="pill-perm" class="pill" type="button" aria-haspopup="dialog" aria-controls="option-menu" aria-expanded="false"></button>
+          </div>
+          <div class="composer-actions"><span id="ctx-meter" hidden></span><button id="btn-compact" class="compact-btn" type="button" hidden aria-label="压缩上下文" title="压缩上下文（/compact），保留主任务与关键信息"></button><button id="send" class="send-btn" type="submit" aria-label="发送消息" data-icon="send" disabled></button></div>
+        </div>
+      </form>
+      <p id="composer-hint" role="status">正在连接电脑…</p>
+      <div id="desk-composer-foot" class="desk-composer-foot" aria-hidden="true">
+        <span id="desk-cwd-foot"></span>
+        <span id="desk-cli-ver"></span>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="sidebar-brand-desk"><span class="brand-crab-sm" data-crab="" aria-hidden="true"></span><span class="brand-name">小螃蟹</span><span class="brand-tag">社区版 Beta</span><button id="desk-collapse-btn" class="icon-btn desk-collapse-btn" type="button" aria-label="收起侧栏" data-icon="sidebar"></button></div>
+    <nav id="desk-nav" class="desk-nav" aria-label="桌面功能导航">
+      <button id="desk-new-chat" class="desk-nav-item" type="button"><span data-icon="newChat"></span><span>新对话</span><kbd>⌘N</kbd></button>
+      <button class="desk-nav-item" type="button" data-desk-panel="webchats"><span data-icon="globe"></span><span>网页聊天</span></button>
+      <button class="desk-nav-item" type="button" data-desk-panel="collab"><span data-icon="users"></span><span>协作中心</span><span id="desk-collab-badge" class="desk-pill-badge" hidden></span></button>
+      <button id="desk-group-chat" class="desk-nav-item" type="button" data-group-open hidden><span data-icon="users"></span><span>AI 群聊</span></button>
+      <button id="desk-voice-chat" class="desk-nav-item desk-nav-voice" type="button"><span data-icon="mic"></span><span class="desk-voice-copy"><b>语音聊天</b><small id="desk-voice-sub">点击开启语音聊天</small></span></button>
+      <details id="desk-more" class="desk-more">
+        <summary><span data-icon="more"></span><span>更多</span><i id="desk-more-dot" class="work-dot gray"></i><span class="desk-more-chev" data-icon="chevronDown"></span></summary>
+        <div class="desk-more-list">
+          <button class="desk-nav-item" type="button" data-desk-panel="library"><span data-icon="sparkle"></span><span>专家·技能</span></button>
+          <button class="desk-nav-item" type="button" data-desk-panel="extensions"><span data-icon="tool"></span><span>插件与扩展</span></button>
+          <button class="desk-nav-item" type="button" data-desk-panel="schedules"><span data-icon="alarm"></span><span>定时任务</span></button>
+          <button class="desk-nav-item" type="button" data-desk-panel="workstatus"><span data-icon="gauge"></span><span>工作状态</span><i id="desk-work-dot" class="work-dot gray"></i></button>
+        </div>
+      </details>
+    </nav>
+    <div class="drawer-head"><div><p class="eyebrow">随时接着聊</p><h2 id="drawer-title">我的对话</h2></div><button id="close-drawer" class="icon-btn" aria-label="关闭菜单" data-icon="x"></button></div>
+    <label class="sidebar-search"><span data-icon="search"></span><input id="session-search" type="search" placeholder="搜索对话" aria-label="搜索当前对话和历史记录"><kbd class="search-kbd">⌘K</kbd></label>
+    <div id="desk-all-ws-row" class="desk-all-ws">
+      <button id="all-workspaces-toggle" type="button" role="switch" aria-checked="false" class="desk-all-ws-btn">
+        <span class="desk-all-ws-pill" aria-hidden="true"></span>
+        <span>全部工作区</span>
+      </button>
+    </div>
+    <label id="workspace-controls" class="phone-workspace" hidden>工作区<select id="phone-workspace" aria-label="手机当前工作区"></select></label>
+    <button id="new-chat" class="btn new-chat"><span data-icon="plus"></span>新对话</button>
+    <button id="phone-group-chat" class="btn" type="button" data-group-open hidden><span data-icon="users"></span><span>AI 群聊</span></button>
+    <button id="phone-voice-chat" class="btn" type="button" hidden><span data-icon="mic"></span>语音聊天</button>
+    <div class="drawer-scroll"><h3>当前对话</h3><nav id="conversations" aria-label="当前对话"></nav><h3>历史记录</h3><nav id="sessions" aria-label="历史对话"></nav><button id="load-more-sessions" class="btn" hidden>加载更多历史</button></div>
+    <footer class="drawer-footer">
+      <div id="desk-sidebar-foot" class="desk-sidebar-foot">
+        <button id="desk-settings-btn" type="button" class="desk-foot-btn"><span data-icon="settings"></span><span>设置</span></button>
+        <div class="desk-theme-switch" role="group" aria-label="外观">
+          <button type="button" data-theme="light" aria-label="浅色" title="浅色" data-icon="sun"></button>
+          <button type="button" data-theme="dark" aria-label="深色" title="深色" data-icon="moon"></button>
+          <button type="button" data-theme="auto" aria-label="跟随系统" title="跟随系统" data-icon="monitor"></button>
+        </div>
+      </div>
+      <details id="drawer-settings">
+        <summary id="drawer-settings-summary"><span data-icon="settings"></span><span>设置</span><span class="settings-chevron" data-icon="chevronDown"></span></summary>
+        <div class="drawer-settings-body">
+          <div id="usage" aria-label="使用额度"></div>
+          <div class="setting-row"><span class="setting-label"><span data-icon="sun"></span><span>外观</span></span><div class="theme-seg" role="group" aria-label="外观"><button data-theme="auto">跟随系统</button><button data-theme="light">浅色</button><button data-theme="dark">深色</button></div></div>
+          <label class="setting-row interface-language"><span class="setting-label"><span data-icon="globe"></span><span>界面语言</span></span><select data-language-select aria-label="界面语言"><option value="follow">跟随电脑</option><option value="zh">中文</option><option value="en">English</option></select></label>
+          <div class="setting-row"><button id="mute-toggle" type="button" role="switch" aria-checked="true" aria-label="提示音和语音提醒"></button></div>
+          <label class="setting-row"><span class="setting-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M12 5v15M8 20h8"/></svg><span>字号</span></span><select id="font-size" aria-label="对话字号"><option value="14">标准</option><option value="16">较大</option><option value="18">大</option><option value="20">特大</option></select></label>
+          <button class="setting-row setting-link" type="button" data-desk-panel="collab"><span class="setting-label"><span data-icon="users"></span><span>协作中心</span></span><span data-icon="chevronRight"></span></button>
+          <button class="setting-row setting-link" type="button" data-desk-panel="library"><span class="setting-label"><span data-icon="sparkle"></span><span>专家·技能</span></span><span data-icon="chevronRight"></span></button>
+          <button class="setting-row setting-link" type="button" data-desk-panel="extensions"><span class="setting-label"><span data-icon="tool"></span><span>插件与扩展</span></span><span data-icon="chevronRight"></span></button>
+          <button class="setting-row setting-link" type="button" data-desk-panel="workstatus"><span class="setting-label"><span data-icon="gauge"></span><span>工作状态</span></span><span data-icon="chevronRight"></span></button>
+          <button class="setting-row setting-link" type="button" data-desk-panel="webchats"><span class="setting-label"><span data-icon="globe"></span><span>网页聊天</span></span><span data-icon="chevronRight"></span></button>
+          <button id="phone-schedules" class="setting-row setting-link" type="button" hidden><span class="setting-label"><span data-icon="clock"></span><span>定时任务</span></span><span data-icon="chevronRight"></span></button>
+          <div id="push-row" class="push-row setting-row"><button id="push-toggle" type="button"><span data-icon="bell"></span><span class="push-copy"><b>手机提醒</b><small id="push-state">检查中…</small></span></button><button id="push-test" class="push-test" type="button" hidden>测试</button></div>
+          <button id="install-help" class="setting-row setting-link"><span class="setting-label"><span data-icon="plus"></span><span>添加到主屏幕</span></span><span data-icon="chevronRight"></span></button>
+          <button id="change-pass" class="setting-row setting-link">修改网页密码</button>
+          <dialog id="pass-dialog"><form id="pass-form">
+            <h3>修改网页密码</h3>
+            <p><input type="password" name="oldPassword" aria-label="原密码" placeholder="原密码" autocomplete="current-password" required></p>
+            <p><input type="password" name="newPassword" aria-label="新密码" placeholder="新密码（8 至 128 位）" autocomplete="new-password" minlength="8" maxlength="128" required></p>
+            <p role="status" id="pass-note">修改后所有设备都要重新登录。</p>
+            <button type="button" id="pass-cancel">取消</button><button type="submit">确认修改</button>
+          </form></dialog>
+          <button id="logout" class="setting-row setting-link"><span class="setting-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5H4v14h5M9 12h12M17 8l4 4-4 4"/></svg><span>退出登录</span></span><span data-icon="chevronRight"></span></button>
+        </div>
+      </details>
+    </footer>
+  </dialog>
+
+  <dialog id="permission-dialog" class="sheet" aria-labelledby="permission-title" aria-describedby="permission-description">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><span class="permission-icon" data-icon="shield"></span><button id="permission-later" class="icon-btn" aria-label="稍后处理" data-icon="x"></button></div>
+    <p class="eyebrow" id="permission-conv"></p><h2 id="permission-title">帮我确认一下</h2>
+    <p id="permission-description">小螃蟹需要你的允许，才能继续这个操作。</p>
+    <div id="permission-tool"></div>
+    <pre id="permission-input" class="tool-pre"></pre>
+    <div id="permission-content"></div>
+    <p id="permission-error" class="form-error" role="alert"></p>
+    <div class="permission-actions"><button id="deny" class="btn">拒绝</button><button id="allow" class="btn primary">允许</button></div>
+    <p class="sheet-note">仅确认这一次操作</p>
+  </dialog>
+  <dialog id="option-menu" class="option-menu" aria-labelledby="option-title">
+    <div class="sheet-grip"></div>
+    <div class="option-heading"><h2 id="option-title"></h2><button id="option-close" class="icon-btn" aria-label="关闭选项" data-icon="x"></button></div>
+    <div id="option-items" role="menu" aria-labelledby="option-title"></div>
+  </dialog>
+  <dialog id="management-dialog" class="sheet management-dialog" aria-label="手机管理"></dialog>
+  <dialog id="group-chat-view" class="group-dock" aria-label="AI 群聊" hidden></dialog>
+  <dialog id="desktop-modal" class="desktop-modal" aria-label="功能面板"></dialog>
+  <div id="attach-menu" class="attachment-menu" role="menu" aria-label="添加附件" hidden>
+    <button type="button" id="choose-photos" class="menu-item" role="menuitem"><span data-icon="image"></span><span class="menu-copy"><b>照片/截图</b><span>作为图片给小螃蟹看 · 最多 6 张</span></span></button>
+    <button type="button" id="choose-files" class="menu-item" role="menuitem"><span data-icon="file"></span><span class="menu-copy"><b>文件</b><span>上传到电脑 · 单个最多 500 MB</span></span></button>
+  </div>
+  <aside id="preview-panel" aria-label="文件预览与审查" hidden>
+    <div id="preview-resizer" role="separator" tabindex="0" aria-label="调整预览面板宽度" aria-orientation="vertical"></div>
+    <header class="preview-head"><button id="preview-back" class="icon-btn" aria-label="返回" data-icon="arrowLeft"></button><strong id="preview-title">文件预览</strong><button id="preview-close" class="icon-btn" aria-label="关闭预览" data-icon="x"></button></header>
+    <div id="preview-body" tabindex="0"></div>
+  </aside>
+  <button id="quote-selection" type="button" hidden><span data-icon="plus"></span>添加到对话</button>
+  <div id="drop-overlay" hidden><span data-icon="paperclip"></span>松手，添加照片或文件</div>
+  <div id="toast" popover="manual" role="status" aria-live="polite" hidden></div>
+  <noscript>请开启 JavaScript，让小螃蟹连接电脑。</noscript>
+</body>
+</html>

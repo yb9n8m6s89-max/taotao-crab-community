@@ -1,0 +1,10 @@
+[Unit]
+Description=桃桃的服务器巡检（只读检查，有问题推送到手机）
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/node /opt/taotao-crab/server/monitor.js
+Environment=TT_DATA_DIR=/opt/taotao-crab/data
+Nice=10
+MemoryMax=80M

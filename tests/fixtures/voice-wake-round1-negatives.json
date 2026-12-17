@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "generatedAt": "2026-10-29",
+  "corpus": {
+    "manifestSha256": "db2408fefb3b11c0d18ee7f90d33caab791d0e2ab02e02a5e72c0492a267497e",
+    "version": 2,
+    "keyword": "贾维斯",
+    "sourceCount": 73,
+    "cases": 121
+  },
+  "counts": {
+    "negatives": 48,
+    "negativeHoldout": 19,
+    "homophones": 4
+  },
+  "paramsAtFreeze": {
+    "sensitivity": "normal",
+    "beam": "worker-default"
+  },
+  "negatives": [
+    {
+      "id": "n-Ting-near0",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 57201,
+      "durationSec": 3.575,
+      "sha256": "057b30753c64fd46f1b18e927c75c4ef01e5d385a539026bf542ea2f2a859a12"
+    },
+    {
+      "id": "n-Ting-near1",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 56088,
+      "durationSec": 3.506,
+      "sha256": "f4c21091de130aa54f2e921605adf2e67c93c75506030b02f6851840f29a0b6d"
+    },
+    {
+      "id": "n-Ting-near2",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 57034,
+      "durationSec": 3.565,
+      "sha256": "9b50304ea982f1bc463c952006735c9e7b84f9833a77650e5e3106b5c14fb493"
+    },
+    {
+      "id": "n-Ting-near3",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 56848,
+      "durationSec": 3.553,
+      "sha256": "79d3b81b93c38fee09938e498d4a7680a148f28087edb830ff8bba4cee7542c3"
+    },
+    {
+      "id": "n-Ting-near4",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 56291,
+      "durationSec": 3.518,
+      "sha256": "e3f1c575cd0e0bf8cff9a65e37c503460e20932aa2fd14ecb4c987da8257ed03"
+    },
+    {
+      "id": "n-Ting-near5",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 56105,
+      "durationSec": 3.507,
+      "sha256": "6925410859708f538c4c8e58bdae9ade7f55ddd83a5b7acd1a701b36220e9dbf"
+    },
+    {
+      "id": "n-Meij-near0",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 58306,
+      "durationSec": 3.644,
+      "sha256": "137d17ace12153a71629bbd7c7fb8bfcb07ad2761d74bec4433bf22e0231ae3e"
+    },
+    {
+      "id": "n-Meij-near1",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 57822,
+      "durationSec": 3.614,
+      "sha256": "bf1285447c3ab535571ee7cf6a56a364e13791c42ea83009c49ee1d0f8a0645a"
+    },
+    {
+      "id": "n-Meij-near2",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 57461,
+      "durationSec": 3.591,
+      "sha256": "f78022509cd8fe2690e329962a9de6890d3926edfea954de4e4b5043131f513f"
+    },
+    {
+      "id": "n-Meij-near3",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 57832,
+      "durationSec": 3.615,
+      "sha256": "bf3bf5054ce0051702cd47201b7787f86db2e02d7f50a215f43034eee09ba2ba"
+    },
+    {
+      "id": "n-Meij-near4",
+      "split": "holdout",
+      "condition": "near-miss/quiet",
+      "samples": 57275,
+      "durationSec": 3.58,
+      "sha256": "4259bd48d01d7494468db5e0fa0df017104788ea858ec3fb1db11cd007472917"
+    },
+    {
+      "id": "n-Meij-near5",
+      "split": "dev",
+      "condition": "near-miss/quiet",
+      "samples": 57089,
+      "durationSec": 3.568,
+      "sha256": "d4bb93745d0a8f5dccd96cbe4ccecaf00603f698dd07718e57587e8777fad956"
+    },
+    {
+      "id": "n-Ting-ord0",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 62979,
+      "durationSec": 3.936,
+      "sha256": "8f2612cc099a60dd3153d8feee0dba82ee52f7efd4d0f3f660e4a684fe640f8d"
+    },
+    {
+      "id": "n-Ting-ord0n",
+      "split": "holdout",
+      "condition": "ordinary/noise10",
+      "samples": 59779,
+      "durationSec": 3.736,
+      "sha256": "f6485b43a3ac25812754ff83ded631329abbc3ad3efa44b6ad43900e427a3d51"
+    },
+    {
+      "id": "n-Ting-ord1",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 66542,
+      "durationSec": 4.159,
+      "sha256": "ea7c85d9ed736c32d9aa7fb7e4c5328feadb63874cd9deb69a47a176e2373994"
+    },
+    {
+      "id": "n-Ting-ord1n",
+      "split": "holdout",
+      "condition": "ordinary/noise10",
+      "samples": 63342,
+      "durationSec": 3.959,
+      "sha256": "f3ac2a66500800fc148bd1235c86037df4e5769de60eab952d866b16f01995ca"
+    },
+    {
+      "id": "n-Ting-ord2",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 54886,
+      "durationSec": 3.43,
+      "sha256": "7adb5aeec27a10ff3e332261835d7ce23afbf7a44326dfbbbaf9ff3d725af094"
+    },
+    {
+      "id": "n-Ting-ord2n",
+      "split": "holdout",
+      "condition": "ordinary/noise10",
+      "samples": 51686,
+      "durationSec": 3.23,
+      "sha256": "b41374f7d0872e84cae615c0c700b4a24c183c66a4e0d8c43e01e4fe27087594"
+    },
+    {
+      "id": "n-Ting-ord3",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 50533,
+      "durationSec": 3.158,
+      "sha256": "dca5a0626b4e150fcde218e1b996f2f6fdf69ffb5a2a2324c3a8a137b0d1d460"
+    },
+    {
+      "id": "n-Ting-ord3n",
+      "split": "dev",
+      "condition": "ordinary/noise10",
+      "samples": 47333,
+      "durationSec": 2.958,
+      "sha256": "738d292887681bf924c1bfd69941299f9ccdc4eeba66ef5ea3cea685f5c7ac0c"
+    },
+    {
+      "id": "n-Ting-ord4",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 49142,
+      "durationSec": 3.071,
+      "sha256": "d4a07ad2a15c08f2e4c590c31e2a94a4388c89d050bf9cf6d7807a6425f91a40"
+    },
+    {
+      "id": "n-Ting-ord5",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 52346,
+      "durationSec": 3.272,
+      "sha256": "157c984a6bfa85feb4ae3bbdd484634a980741502989e81667242ef2c5efbf9d"
+    },
+    {
+      "id": "n-Ting-ord6",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 53577,
+      "durationSec": 3.349,
+      "sha256": "a1b78b9b7faed20f88d1d6325c15d78905875e00d77a657895935d471e8da6e9"
+    },
+    {
+      "id": "n-Ting-ord7",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 48385,
+      "durationSec": 3.024,
+      "sha256": "fdee0228fa37d5dbce6643d4925b07a9813014d9fd13fb1eb749eae2040ecc2b"
+    },
+    {
+      "id": "n-Meij-ord0",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 62106,
+      "durationSec": 3.882,
+      "sha256": "0824f35313867ae8792895ae9ee253effe1c83837963edbd37473d23349d4a17"
+    },
+    {
+      "id": "n-Meij-ord0n",
+      "split": "dev",
+      "condition": "ordinary/noise10",
+      "samples": 58906,
+      "durationSec": 3.682,
+      "sha256": "3afd92aa614a140f9b42c0a74664533de2edb5e6fab92220374c77ac93ff32be"
+    },
+    {
+      "id": "n-Meij-ord1",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 63114,
+      "durationSec": 3.945,
+      "sha256": "c47dd48679b2ae57e78c5255994fd1527a7a3128a749573fa3c613118da07003"
+    },
+    {
+      "id": "n-Meij-ord1n",
+      "split": "holdout",
+      "condition": "ordinary/noise10",
+      "samples": 59914,
+      "durationSec": 3.745,
+      "sha256": "93bb48b6763c0277c12cbc9b14a7d16dc213b3c03e51696a177633a83e5cef07"
+    },
+    {
+      "id": "n-Meij-ord2",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 55074,
+      "durationSec": 3.442,
+      "sha256": "6dc49239e05cf9fe74d1fe21e0e63cddd96bf49e9d09cf093f10d29b2568d4d5"
+    },
+    {
+      "id": "n-Meij-ord2n",
+      "split": "holdout",
+      "condition": "ordinary/noise10",
+      "samples": 51874,
+      "durationSec": 3.242,
+      "sha256": "e5d1185b6e3f4835c20dddd818bfd281bb9a330525385460a3826b15292f718f"
+    },
+    {
+      "id": "n-Meij-ord3",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 48730,
+      "durationSec": 3.046,
+      "sha256": "1b188c0f7f81d49a77f37677bed74d615e14dccb440a9fb26c085531325a8c26"
+    },
+    {
+      "id": "n-Meij-ord3n",
+      "split": "dev",
+      "condition": "ordinary/noise10",
+      "samples": 45530,
+      "durationSec": 2.846,
+      "sha256": "65919305ebbe500f3c5630841fb74beb06ad7655516831a51635eecbc73b237d"
+    },
+    {
+      "id": "n-Meij-ord4",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 50540,
+      "durationSec": 3.159,
+      "sha256": "9a4b084004a58920d5429b2498d8e5d8095b3510fe8b40774ad477d6a59ec06f"
+    },
+    {
+      "id": "n-Meij-ord5",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 51612,
+      "durationSec": 3.226,
+      "sha256": "89b520bed486cfb5afa59d84d5af695e40eb45976f8bac73c71ce8e2e4a92f0f"
+    },
+    {
+      "id": "n-Meij-ord6",
+      "split": "dev",
+      "condition": "ordinary/quiet",
+      "samples": 50800,
+      "durationSec": 3.175,
+      "sha256": "dc21c91d602f4e0bc8fd37c7d2180f5515b0a318020ea4a95f3bf2632dcf77c9"
+    },
+    {
+      "id": "n-Meij-ord7",
+      "split": "holdout",
+      "condition": "ordinary/quiet",
+      "samples": 48573,
+      "durationSec": 3.036,
+      "sha256": "c2cb528b94debee9c28039b2f3a0afc888b3833193f3fadc1f59b3bfdfd52063"
+    },
+    {
+      "id": "n-noise0",
+      "split": "holdout",
+      "condition": "noise-only",
+      "samples": 115200,
+      "durationSec": 7.2,
+      "sha256": "f941a79fe553084e549ba1af1edea53dce5f199e60ac2067ace48a7c082e02a5"
+    },
+    {
+      "id": "n-noise1",
+      "split": "dev",
+      "condition": "noise-only",
+      "samples": 131200,
+      "durationSec": 8.2,
+      "sha256": "4181b6b7279463edcede8248e5699fd885caa8df698ac1cddb00941fbfdc6a81"
+    },
+    {
+      "id": "n-noise2",
+      "split": "dev",
+      "condition": "noise-only",
+      "samples": 147200,
+      "durationSec": 9.2,
+      "sha256": "1d9ce8cc7298eae9af7a6675a569ac6155999eaa256aa69644301797e3c3ca6c"
+    },
+    {
+      "id": "n-noise3",
+      "split": "dev",
+      "condition": "noise-only",
+      "samples": 163200,
+      "durationSec": 10.2,
+      "sha256": "093e38142c1158387e31fc66a582ab0675c0394b2149ce54afb09164933d1f43"
+    },
+    {
+      "id": "n-babble0",
+      "split": "dev",
+      "condition": "babble-only",
+      "samples": 147200,
+      "durationSec": 9.2,
+      "sha256": "04c21a1f10819ee49f091905dc0a96d6cfe49ba6290129f40aaff98f5a314689"
+    },
+    {
+      "id": "n-babble1",
+      "split": "dev",
+      "condition": "babble-only",
+      "samples": 147200,
+      "durationSec": 9.2,
+      "sha256": "8dab0c75ab9732f4ceda47056a490bb0d24e784c0d9defe0f9bd9c29f28756c9"
+    },
+    {
+      "id": "n-babble2",
+      "split": "dev",
+      "condition": "babble-only",
+      "samples": 147200,
+      "durationSec": 9.2,
+      "sha256": "0c3f1e36f49bf283a7269e56a6ebbf0d3f0184e0611622c47a9661eddba635bb"
+    },
+    {
+      "id": "n-silence",
+      "split": "dev",
+      "condition": "silence-only",
+      "samples": 147200,
+      "durationSec": 9.2,
+      "sha256": "2e2a805cda3185399a97ce343af9f316072e147fd4b73675a3af754297e28dee"
+    },
+    {
+      "id": "n-Ting-prefix-nokw",
+      "split": "dev",
+      "condition": "prefix-speech+babble/no-keyword",
+      "samples": 351447,
+      "durationSec": 21.965,
+      "sha256": "1628e8604b54a1fb6c3246aa948f9ebd629504ac229582ca645b0c3eb1721c79"
+    },
+    {
+      "id": "n-Meij-prefix-nokw",
+      "split": "dev",
+      "condition": "prefix-speech+babble/no-keyword",
+      "samples": 351155,
+      "durationSec": 21.947,
+      "sha256": "50ce3b9688dbfce3b5185c922d82b0c5c93418602a107a222e628a4e9f49b01e"
+    },
+    {
+      "id": "n-Ting-partial",
+      "split": "dev",
+      "condition": "partial-jia-wei",
+      "samples": 48675,
+      "durationSec": 3.042,
+      "sha256": "79d9085c83af473b4feb7b7c554d86e9e3d2eac1514dc44d5c7e8e9400d487e8"
+    },
+    {
+      "id": "n-Sinj-partial",
+      "split": "dev",
+      "condition": "partial-jia-wei",
+      "samples": 52769,
+      "durationSec": 3.298,
+      "sha256": "642d7f9f21882e1be16ead0bf10d7dd9b1a6ad5c57dd089088d4173d2bc88d5b"
+    }
+  ],
+  "homophones": [
+    {
+      "id": "h-Ting-0",
+      "split": "dev",
+      "condition": "homophone/quiet",
+      "samples": 57220,
+      "durationSec": 3.576,
+      "sha256": "8c3e9a8b317cfb83814a27a179a3b4a8c01c7f1792083499f7414cc61edc43c9"
+    },
+    {
+      "id": "h-Meij-0",
+      "split": "dev",
+      "condition": "homophone/quiet",
+      "samples": 57832,
+      "durationSec": 3.615,
+      "sha256": "9c12750f45efdf916543988ef5b24bab2189080ba919a81e014412ecad2a7094"
+    },
+    {
+      "id": "h-Sinj-0",
+      "split": "holdout",
+      "condition": "homophone/quiet",
+      "samples": 58845,
+      "durationSec": 3.678,
+      "sha256": "802eb946bb35aa0460ecdc8043b1d1e8d7c71e3308ad095aab4bd01ca75a5f1d"
+    },
+    {
+      "id": "h-Ting-noise",
+      "split": "dev",
+      "condition": "homophone/noise8",
+      "samples": 54020,
+      "durationSec": 3.376,
+      "sha256": "9b572400e5806f93f90c127c678d077f0ef8702013624586cdd02956bba4817f"
+    }
+  ]
+}

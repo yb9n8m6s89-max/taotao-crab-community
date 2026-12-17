@@ -1,0 +1,777 @@
+[
+  {
+    "file": "src/renderer/app.js",
+    "text": "请梳理一下这个项目：解释整体代码结构、关键模块以及它们之间的关系。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请运行项目的测试，找出失败的用例，定位原因并修复。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请为这个项目的核心逻辑补充单元测试，并运行确认通过。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请审查最近的代码改动（git diff），指出潜在的问题和可以改进的地方。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "默认",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "默认模型",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "海酷",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "俳句",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "索奈特",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "奥普斯",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "语音",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "协作中心",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "扩展",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "任务",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "侧边栏",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请用协作中心的 {0} 助手完成以下任务：\n{1}",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "附件：\n",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "（文件夹）",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "（以上图片的本地路径：",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "\n\n（指定使用：\n",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "刚才派给 ",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "助手",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": " 的活可能卡住了。请先停下它、检查它已改动的文件，然后换一个助手重做这个任务：",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "用户拒绝了这个操作",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "用户在手机上拒绝了这个操作",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "用户跳过了这个问题",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "用户希望继续完善计划，暂不执行",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "中文",
+    "reason": "Language self-name must remain readable when selecting Chinese."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请总结这个工作区昨天的工作：查看最近 24 小时的 git 提交和改动过的文件，用几句大白话告诉我昨天做了什么、还有什么没做完、今天建议先做什么。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请给这个项目做一次体检：运行测试，检查依赖有没有明显过期或安全问题，列出最需要处理的 3 件事。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请整理今天这个工作区的改动，提醒我有没有忘记提交的文件，并写一段今天的工作小结。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "远程",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "打开定时任务",
+    "reason": "Action routing or spoken-command alias; its exact value is part of the existing action contract."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "你好，需要什么帮忙？",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "你好",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "我查一下。",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "你好，我们可以直接开始聊天。",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "你好。我们慢慢把想法聊清楚。",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "src/renderer/voice-panel.js",
+    "text": "方案已整理好。你可以修改卡片，确认后再让 Claude 去执行。",
+    "reason": "Spoken preview, wake greeting or assistant message stored in the conversation; preserve its content."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "收到无法处理的消息",
+    "reason": "Developer console diagnostic, not displayed in the interface."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "一条消息未能显示，请重新打开对话同步",
+    "reason": "Developer console diagnostic, not displayed in the interface."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "/Users/桃桃/Downloads/手机上传/演示/",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "文件不存在，请检查电脑上的路径",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "# 小螃蟹，随时接着聊\n\n桃桃，手机上的照片和文件，现在也能交给电脑上的小螃蟹。\n\n> 演示文档：上传文件通过服务器转发，保存在你的电脑上。\n\n## 这一轮完成了什么\n\n| 功能 | 使用方式 | 状态 |\n| --- | --- | --- |\n| 照片与截图 | 点击回形针 → 照片/截图 | 可用 |\n| 任意文件 | 逐块上传到电脑 | 可用 |\n| 文件预览 | 点击对话中的路径 | 可用 |\n\n## 接着看\n\n- [上传使用说明](./上传说明.md)\n- [查看源代码](../src/app.js)\n- [打开文档目录](./)\n\n```javascript\nconst chunkSize = 512 * 1024;\nawait upload(file.slice(0, chunkSize));\n```\n\n选中这段文字，点“添加到对话”，就能带着引用继续聊。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "// 演示文件：逐块上传，等待电脑确认\nconst chunkSize = 512 * 1024;\nasync function upload(file) {\n  for (let offset = 0; offset < file.size; offset += chunkSize) {\n    await sendChunk(file.slice(offset, offset + chunkSize));\n  }\n}\n",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "文档",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "使用说明.md",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "截图.png",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "/Users/桃桃/小螃蟹",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "帮我整理手机上传的使用说明，再检查文件预览。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "文档/使用说明.md",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "# 手机上传\n\n文件上传到你的电脑，服务器只做转发。\n\n点击文件路径，就能预览内容。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "整理手机上传使用说明",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "补齐上传分块与回执",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查文件预览",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "核对深浅色布局",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "在手机上联调",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "演示：操作完成",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "桃桃，上传说明已经整理好了。\n\n文件会保存在电脑的「下载 → 手机上传」里。你可以先看看 [使用说明](文档/使用说明.md)，也可以打开 `src/app.js` 检查改动。\n\n选中说明里的文字，还能直接添加到对话。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "文档/",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "压缩对话上下文，保留重要信息",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "审查当前项目的代码改动",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "清空当前上下文，重新开始",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "查看可用命令与使用帮助",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "默认模型",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "跟随电脑上的设置",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "Claude（订阅额度）",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "适合复杂编程和推理",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "能力与速度兼顾",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "轻巧快捷，适合简单任务",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "ext:demo/外部模型",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "外部模型",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "演示用的其他对话模型",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "其他模型（单独使用）",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "默认",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "低",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "快一点回答",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "中",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "速度和思考兼顾",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "高",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "多想一会儿",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "超高",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "适合复杂问题",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "每次询问",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "操作前先确认",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "允许编辑",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "编辑文件直接做，其他操作再确认",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "完全放行",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "所有操作直接执行，不再逐次询问",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "只做计划",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "先讨论方案，暂不动手",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "浏览器控制",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "扩展",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "打开网页、点击和填表",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "电脑控制",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "截屏、点鼠标和敲键盘",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "助手",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "交给 Cursor 编码，小螃蟹来审核",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "页面设计",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "技能",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "整理页面布局和视觉细节",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "代码审查",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "子代理",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查改动，找出遗漏",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "把小螃蟹装进口袋里",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "周末的小计划",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "手机截图与上传说明",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "给工作室整理一个新首页",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "小螃蟹的下一步计划",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "帮我把小螃蟹装进手机里吧。\n出门也能看进度，顺便请 @Cursor 帮忙检查一下。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "先保持桌面版的配色和像素螃蟹，再为手机收好导航与输入框。把实时进度留在手边，让桃桃随时知道电脑正在做什么。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "好呀，桃桃。让小螃蟹陪你出门。\n\n我已经把手机界面整理好了，正在检查连接和实时进度：",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查手机界面脚本",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "语法检查通过，退出码 0。\n（本地演示数据）",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "沿用桌面版的配色与螃蟹动画",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查手机上的实时进度",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "核对权限确认与断线恢复",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "进度已更新",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查手机页面的断线重连、消息去重和 375px 窄屏布局。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "Cursor 正在帮我做最后一轮检查。你可以展开上面的卡片，看看它正在忙什么。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "Cursor · cursor-grok-4.6-high-fast 正在干活",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "检查手机端 JavaScript 语法",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "Cursor · cursor-grok-4.6-high-fast 等待确认",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/mobile-tools.js",
+    "text": "继续",
+    "reason": "Suggested chat message inserted into the composer; preserve model input."
+  },
+  {
+    "file": "remote/web/voice-panel.js",
+    "text": "你好。我们先把想法聊清楚。",
+    "reason": "Speech preview sample content, not interface copy."
+  },
+  {
+    "file": "remote/web/voice-panel.js",
+    "text": "你好。这是手机备用声音。",
+    "reason": "Speech preview sample content, not interface copy."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请使用「{0}」扩展（MCP 工具 {1}）来完成这个任务。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请使用 MCP 服务「{0}」（mcp__{1}__*）的工具来完成。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请使用 MCP 服务「{0}」的工具来完成。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请把这个任务（或其中合适的部分）用协作中心的 run_agent 交给 {0} 完成，然后审核结果。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请用协作中心的 {0}（model={1}）来完成相应部分。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请先用 Skill 工具加载技能「{0}」，按它的说明完成。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请用 Task 工具调用子代理「{0}」来完成。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "/compact 务必完整保留以下关键信息，主任务绝对不能丢失：1) 用户的核心主任务目标与最终验收标准；2) 所有已确认的约束、禁止事项和用户偏好；3) 已修改/新建/相关的关键文件路径、核心结论与关键数据；4) 当前已完成进度、正在进行的步骤以及剩余待办事项。只压缩冗余中间日志、重复试错和过长工具原始输出。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "按任务选择已启用的控制方式：播放音乐等优先用 Mac自动化，网页优先用浏览器，已有窗口优先读控件。需要视觉定位时再用 mcp__computer__*；用户明确指定鼠标、截图或特定工具时遵从。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "src/renderer/app.js",
+    "text": "请把这个任务（或其中合适的部分）用协作中心的 run_agent（agent=\"{0}\"）交给 {1} 完成，然后审核结果。",
+    "reason": "Prompt attached to a mention and sent to Claude; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "/compact 务必完整保留以下关键信息，主任务绝对不能丢失：1) 用户的核心主任务目标与最终验收标准；2) 所有已确认的约束、禁止事项和用户偏好；3) 已修改/新建/相关的关键文件路径、核心结论与关键数据；4) 当前已完成进度、正在进行的步骤以及剩余待办事项。只压缩冗余中间日志、重复试错和过长工具原始输出。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "请梳理一下这个项目：解释整体代码结构、关键模块以及它们之间的关系。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "请运行项目的测试，找出失败的用例，定位原因并修复。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "请为这个项目的核心逻辑补充单元测试，并运行确认通过。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "请审查最近的代码改动（git diff），指出潜在的问题和可以改进的地方。",
+    "reason": "Sent to Claude as a prompt or permission response; preserve the original model input."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "/Users/桃桃/示例工作区",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/app.js",
+    "text": "示例工作区",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "当前设置仅允许使用第三方模型。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "智谱 GLM 编程套餐。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "DeepSeek CLI 助手。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "Cursor CLI 助手。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "智谱 GLM",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "搜索网页与公开资料",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "开发",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "检查改动和潜在风险",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "架构顾问",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "负责结构设计与方案评估",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "回答问题简短回答，用大白话回答我！只说重点，我如果追问了再详细告诉我。",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  },
+  {
+    "file": "remote/web/desktop-panels.js",
+    "text": "桃桃",
+    "reason": "Demo conversation, file content, identifiers or titles; treated as user/model data, not interface copy."
+  }
+]

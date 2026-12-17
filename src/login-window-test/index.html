@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://httpbingo.org/ip https://httpbingo.org/post; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隔离窗口测试</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./form.js"></script>
+</head>
+<body>
+  <main>
+    <h1>隔离窗口测试</h1>
+    <p>此页通过网络闸门读取出口 IP，并向 httpbingo.org 提交固定测试值。</p>
+    <dl>
+      <div><dt>出口 IP</dt><dd id="ip">检测中</dd></div>
+      <div><dt>浏览器时区</dt><dd id="timezone">读取中</dd></div>
+      <div><dt>浏览器语言</dt><dd id="languages">读取中</dd></div>
+    </dl>
+    <form id="test-form" autocomplete="off">
+      <label for="sample">输入测试值 <strong>TEST</strong></label>
+      <input id="sample" maxlength="4" pattern="TEST" required disabled spellcheck="false" autocapitalize="off">
+      <p id="status" role="status" aria-live="polite" data-state="checking">正在检查出口 IP…</p>
+      <div class="actions">
+        <button id="cancel" type="button">取消</button>
+        <button id="retry" type="button" hidden>重新检测</button>
+        <button id="submit" type="submit" disabled>提交测试</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

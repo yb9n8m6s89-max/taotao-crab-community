@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file:; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>小螃蟹</title>
+  <link rel="stylesheet" href="image-viewer.css">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="workbench.css" />
+  <link rel="stylesheet" href="web-chat-nav.css" />
+  <link rel="stylesheet" href="voice.css" />
+  <link rel="stylesheet" href="group-chat.css" />
+</head>
+<body>
+  <!-- 窗口边缘留出不可拖动的细条，保证能拉伸窗口大小 -->
+  <div class="resize-guard top"></div><div class="resize-guard left"></div><div class="resize-guard right"></div>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-top drag">
+        <div class="traffic-space"></div>
+        <button class="icon-btn no-drag" id="btn-collapse" title="收起侧边栏 (⌘B)"></button>
+      </div>
+      <div class="sidebar-brand">
+        <img class="brand-img" src="../../build/logo-small.png" alt="" />
+        <span class="brand-name">小螃蟹</span>
+        <span class="brand-tag">社区版 Beta</span>
+      </div>
+      <button class="new-chat" id="btn-new"><span class="i"></span><span>新对话</span><kbd>⌘N</kbd></button>
+      <div class="web-link">
+        <button class="web-open" id="btn-web" title="浏览各家 AI 的网页聊天 (⌘⇧O)"><span class="web-logo"></span><span>网页聊天</span></button>
+      </div>
+      <button class="collab-btn" id="btn-collab" title="管理可以帮 Claude 干活的模型和编程助手"><span class="i"></span><span>协作中心</span><em id="collab-count"></em></button>
+      <button class="collab-btn" id="btn-group-chat" aria-controls="group-chat-view" aria-expanded="false" title="组建多 AI 群聊团队，指定各自职责并由主控带队讨论执行"><span class="i"></span><span>AI 群聊</span></button>
+      <button class="collab-btn" id="btn-voice-chat" title="先用声音聊清楚，再确认交给 Claude 执行"><span class="i"></span><span>语音聊天</span></button>
+      <p class="voice-home-status" id="voice-home-status" role="status" aria-live="polite">正在读取唤醒状态…</p>
+      <button class="collab-btn nav-more-toggle" id="btn-more" aria-expanded="false" aria-controls="nav-more" title="插件与扩展、定时任务、工作状态"><span class="i"></span><span>更多</span><em id="more-dot" class="work-dot dot-gray"></em><span class="chev"></span></button>
+      <div class="nav-more" id="nav-more" hidden>
+        <button class="collab-btn" id="btn-library" title="浏览并启用原创专家和技能"><span class="i"></span><span>专家·技能</span></button>
+        <button class="collab-btn" id="btn-ext" title="电脑控制、浏览器控制、MCP 服务、技能"><span class="i"></span><span>插件与扩展</span></button>
+        <button class="collab-btn" id="btn-sched" title="定时让 Claude 自动做事"><span class="i"></span><span>定时任务</span></button>
+        <button class="collab-btn" id="btn-workstatus" title="一眼看到所有正在跑的对话、派活、定时任务和后台部件"><span class="i"></span><span>工作状态</span><em id="work-dot" class="work-dot dot-gray" title="没有在干活的任务"></em></button>
+      </div>
+      <button class="workspace-switch" id="btn-workspace">
+        <span class="i"></span>
+        <span class="ws-text"><span class="ws-label">工作区</span><span class="ws-name" id="ws-name">未选择</span></span>
+        <span class="chev"></span>
+      </button>
+      <div class="search-box">
+        <span class="i"></span>
+        <input id="search" placeholder="搜索对话" spellcheck="false" />
+        <kbd>⌘K</kbd>
+      </div>
+      <label class="workspace-scope"><input id="all-workspaces" type="checkbox" />全部工作区</label>
+      <div id="conv-list"></div>
+      <div id="usage-card"></div>
+      <div class="sidebar-bottom">
+        <button class="side-action" id="btn-settings"><span class="i"></span><span>设置</span></button>
+        <div class="theme-seg" id="theme-seg"></div>
+      </div>
+    </aside>
+    <div id="resizer"></div>
+
+    <main id="main">
+      <header id="topbar" class="drag">
+        <button class="icon-btn no-drag" id="btn-expand" title="展开侧边栏 (⌘B)"></button>
+        <div class="top-title">
+          <span id="conv-title">新对话</span>
+          <span id="conv-sub"></span>
+        </div>
+        <div class="top-actions no-drag">
+          <button type="button" id="netguard-badge" class="netguard-badge hidden" title=""></button>
+          <span id="remote-down" class="chip-warn hidden" title="远程控制开着，但已连续 10 分钟以上连不上；电脑不再因此保持唤醒。点这里打开设置检查。">远程连不上</span>
+          <button class="chip-btn" id="btn-resume" title="复制命令，在终端里继续这个对话"></button>
+          <button class="icon-btn" id="btn-newwin" title="新窗口（⌘⇧N），可以同时开多个窗口跑不同任务"></button>
+          <button class="icon-btn" id="btn-export" title="导出对话（Markdown）"></button>
+          <button class="icon-btn" id="btn-finder" title="在 Finder 中打开工作区"></button>
+          <button class="icon-btn" id="btn-terminal" title="在终端中打开工作区"></button>
+        </div>
+      </header>
+
+      <section id="viewport">
+        <div id="threads"></div>
+        <button id="scroll-bottom" class="hidden" title="回到底部"></button>
+      </section>
+
+      <footer id="composer-wrap">
+        <div id="composer" class="composer">
+          <div id="todo-dock" class="hidden"></div>
+          <div id="attachments"></div>
+          <div class="input-row">
+            <textarea id="input" rows="1" placeholder="让 Claude 帮你做点什么… 输入 / 查看命令，@ 引用文件" spellcheck="false"></textarea>
+          </div>
+          <div class="composer-bar">
+            <div class="bar-left">
+              <button class="icon-btn" id="btn-attach" title="添加图片或文件"></button>
+              <button class="icon-btn mic" id="btn-mic" title="语音输入"></button>
+              <button class="pill" id="pill-model"></button>
+              <button class="pill" id="pill-effort"></button>
+              <button class="pill" id="pill-perm"></button>
+              <button class="pill hidden" id="pill-login" type="button"></button>
+            </div>
+            <div class="bar-right">
+              <span id="ctx-meter" class="meter hidden"></span>
+              <button id="btn-compact" class="compact-btn hidden" type="button" title="压缩上下文（/compact），保留主任务与关键信息"></button>
+              <button id="btn-send" class="send-btn" title="发送 (Enter)"></button>
+            </div>
+          </div>
+          <div id="popup" class="popup hidden"></div>
+        </div>
+        <div class="composer-foot">
+          <span id="foot-left"></span>
+          <span id="foot-right"></span>
+        </div>
+      </footer>
+
+      <div id="drop-overlay" class="hidden"><div class="drop-card"><span class="i"></span><div>松开以添加图片或文件</div></div></div>
+    </main>
+    <aside id="group-chat-view" class="group-dock" aria-labelledby="btn-group-chat" hidden></aside>
+  </div>
+
+  <section id="provider-directory" role="dialog" aria-modal="true" aria-labelledby="provider-directory-title" hidden></section>
+  <section id="web-chat-nav" role="dialog" aria-modal="true" aria-labelledby="web-chat-nav-title" hidden></section>
+
+  <div id="menu" class="menu hidden"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="../../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../../node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="../../node_modules/@highlightjs/cdn-assets/highlight.min.js"></script>
+  <script src="i18n/zh.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/index.js"></script>
+  <script src="icons.js"></script>
+  <script src="logos.js"></script>
+  <script src="panel.js"></script>
+  <script src="task-history.js"></script>
+  <script src="web-chat-nav.js"></script>
+  <script src="provider-usable.js"></script>
+  <script src="model-effort.js"></script>
+  <script src="voice-flow.js"></script>
+  <script src="voice-reply-stream.js"></script>
+  <script src="voice-stream-source.js"></script>
+  <script src="voice-media.js"></script>
+  <script src="voice-barge.js"></script>
+  <script src="voice-online-client.js"></script>
+  <script src="voice-services.js"></script>
+  <script src="voice-orb.js"></script>
+  <script src="voice-panel.js"></script>
+  <script src="app-actions.js"></script>
+  <script src="chatgpt-account.js"></script>
+  <script src="group-chat.js"></script>
+  <script src="image-viewer.js"></script>
+  <script src="workbench.js"></script>
+  <link rel="stylesheet" href="../vps.css"><script src="../vps-dialog.js"></script><script src="app.js"></script>
+</body>
+</html>

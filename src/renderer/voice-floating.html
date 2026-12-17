@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>语音光球</title>
+  <link rel="stylesheet" href="voice-floating.css">
+</head>
+<body>
+  <main id="surface" aria-label="语音光球">
+    <div id="orb-wrap"><canvas id="orb" aria-hidden="true"></canvas><button id="orb-hit" aria-label="开始说话" title="点一下开始或打断，右键打开语音设置"></button></div>
+    <div id="status" aria-live="polite">待命</div>
+    <div id="captions" aria-live="polite"><p id="you"></p><p id="assistant"></p><div id="caption-choices" hidden></div><small id="deadline"></small></div>
+    <div id="notice" role="status" hidden></div>
+    <button id="retry" class="chip" hidden>重试这一步</button>
+    <section id="handoff" aria-label="交接任务" hidden>
+      <details id="backup-controls"><summary>备用按钮</summary><div id="destinations"></div>
+        <div class="handoff-buttons"><button id="confirm">确定交接</button><button id="cancel">取消</button></div>
+      </details>
+    </section>
+    <nav id="tools" aria-label="语音操作">
+      <button id="mute" title="静音" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+      <button id="send-plan" title="发给 Claude" aria-label="发给 Claude"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 4-8-4-8Zm4 8h13"/></svg></button>
+      <button id="minimize" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="end" title="结束" aria-label="结束"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </nav>
+    <section id="end-confirm" hidden role="dialog" aria-label="结束语音聊天"><p>结束这次语音聊天？<br><small>聊天记录和方案会保留。</small></p><button id="end-yes">结束</button><button id="end-no">继续聊</button></section>
+  </main>
+  <script src="i18n/zh.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/index.js"></script>
+  <script src="voice-orb.js"></script>
+  <script src="voice-floating.js"></script>
+</body>
+</html>

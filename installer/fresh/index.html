@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>小螃蟹安装助手</title><link href="style.css" rel="stylesheet"><script defer src="ui.js"></script></head>
+<body><main>
+<header><img src="logo.png" width="60" height="60" alt=""><div><small>小螃蟹　/　Apple 芯片 Mac</small><h1>在这台 Mac 上开始</h1></div></header>
+<section><h2>1　检查这台电脑 <button class="link" id="check">重新检查</button></h2>
+<div id="checks">正在检查…</div>
+<button id="chrome" hidden>打开 Chrome 官方下载页 ↗</button><button id="tools" hidden>请求安装 Apple 命令行工具</button>
+<p id="hint">仅用于全新安装。发现原有程序或配置时会停止，保留你的文件。</p></section>
+<section><h2>2　选择网络配置</h2>
+<textarea id="paste" rows="3" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="粘贴节点" placeholder="粘贴小火箭 JSON，或每行一个 VLESS、SS、Trojan 链接"></textarea>
+<div class="row"><button id="parse">识别配置</button><button id="clear">清空</button><button id="file">选择 JSON 文件</button><select id="nodes" aria-label="节点" disabled><option>尚未选择小火箭配置</option></select></div>
+<p>只在本机读取，保存所选节点。服务随系统登录自动启动，无需手动打开小火箭。转发断开时 Claude 将暂停，连接恢复后再试。</p></section>
+<section><h2>3　安装并检查</h2>
+<select id="volume" aria-label="应用安装位置"></select><p>系统盘不足 4 GB 时优先选择可写的外接 Mac 格式硬盘。账号、记录和后台组件留在本机。安装会通过所选节点访问 Cloudflare 检查连接。系统将请求管理员授权，备份防火墙配置并添加保护规则。不会部署服务器。</p>
+<div id="result" aria-live="polite">完成前两步后即可安装。</div>
+<button id="install" class="primary" disabled>开始安装</button><button id="open" class="primary" hidden>打开小螃蟹</button></section>
+<details open><summary>可选助手 · 不影响安装</summary><div id="assistants"></div>
+<p>只检查常用安装目录。Cursor、Codex 等使用各自的网络和账号，不会自动共用 Claude 的连接。请到协作中心分别登录和测试。没有网络时可以查看本地记录，云端回复需要联网。</p></details>
+</main></body></html>

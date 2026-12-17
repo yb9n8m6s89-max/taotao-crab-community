@@ -1,0 +1,14 @@
+{
+  "build/icon.icns": "1d6c8b366ae02edcb4891223cfe17aea60f3adf6c3919664528fcffe8956e6bd",
+  "build/icon.png": "0a96c4c4e963f738588dc7dd82948b9a3dce025ffc1cf7f73642c42e8327b951",
+  "build/logo-small.png": "02d545e996b89274542bfc4b0cbda0f9a0ce7552f12fc2a0286dc82addb3f43c",
+  "build/trayTemplate.png": "21fce83234c296e5c92d45f6ded7cdf7d6f24e123b1d7faaf80a05ad9ee2fa85",
+  "build/trayTemplate@2x.png": "8f988ba7759d5debc681b8622d2b8cfb36adcce589a0f2692107ee8c11269bac",
+  "docs/screenshots/complete.png": "1abfdd27d7fcc4de185e6671c6368f94f30855120618c97aad12eb5a9d9e2bd3",
+  "docs/screenshots/group-demo.gif": "4a14c438f453f1e8e3df1c9fdb9d419dba4ec35cd55e655524875308eed7276d",
+  "docs/screenshots/logo.png": "0017735514083b2507f1b5b567a672409b330cadee970c4da5de71ffaad56d03",
+  "docs/screenshots/parallel.png": "d96755e85efb8dc6e717507377fb86b6a38cdd126aac8f7b45817fa74a3a6d2f",
+  "remote/web/favicon.svg": "9a1556a96064723125a5443a345c9853bef2e4276658573cecf05f27c3722168",
+  "remote/web/icon-180.png": "4cc623f06f78ee172b24f9c2caff9f81587622df652c7348f432066c2012be34",
+  "remote/web/icon-512.png": "0e1961a5b9e36416ba4abc28681f9a3940226ce37e4d3da25aa456ffd907a5ee"
+}

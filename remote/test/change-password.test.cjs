@@ -1,0 +1,22 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path'),fs=require('node:fs');
+const {fixture}=require('./relay-fixture.cjs');
+test('stdin, origin, sessions and password rotation on loopback',async t=>{
+ const ctx=await fixture(t),oldPassword=crypto.randomUUID(),newPassword=crypto.randomUUID();
+ require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'../server/server.js'),'set-password','--stdin'],{input:oldPassword,env:{...process.env,TT_DATA_DIR:ctx.dir}});
+ const request=(route,body,cookie='',origin=ctx.origin)=>fetch(ctx.origin+'/tt/api/'+route,{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const login=password=>request('login',{password});
+ const a=(await login(oldPassword)).headers.get('set-cookie').split(';')[0],b=(await login(oldPassword)).headers.get('set-cookie').split(';')[0];
+ const change=(body,cookie=a,origin)=>request('change-password',body,cookie,origin).then(r=>r.status);
+ const body={oldPassword,newPassword};
+ assert.equal(await change(body,a,'https://example.org'),403);
+ assert.equal(await change(body,''),401);
+ assert.equal(await change({...body,oldPassword:'wrong'}),403);
+ assert.equal(await change({...body,newPassword:'short'}),400);
+ assert.equal(await change({...body,newPassword:oldPassword}),400);
+ assert.equal(await change(body),200);
+ for(const cookie of [a,b])assert.equal(await change(body,cookie),401);
+ assert.equal((await login(oldPassword)).status,401);
+ assert.equal((await login(newPassword)).status,200);
+ assert(!fs.readFileSync(path.join(ctx.dir,'config.json'),'utf8').includes(newPassword));
+});

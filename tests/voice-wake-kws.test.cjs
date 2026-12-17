@@ -1,0 +1,47 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fsp=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{execFile}=require('node:child_process'),{promisify}=require('node:util');const exec=promisify(execFile);
+const runtime=process.env.CD_WAKE_KWS_RUNTIME,modelDirectory=process.env.CD_WAKE_KWS_MODEL;
+test('official KWS detects synthesized Chinese default/custom keywords but not unrelated speech',{skip:!runtime||!modelDirectory,timeout:30000},async t=>{
+  const sherpa=require(path.join(runtime,'node_modules/sherpa-onnx-node')),pinyin=require(path.join(runtime,'node_modules/pinyin-pro')).pinyin,{makeSpotter}=require('../scripts/voice-wake-worker.cjs');
+  const dir=await fsp.mkdtemp(path.join(os.tmpdir(),'wake-kws-synthetic-'));t.after(()=>fsp.rm(dir,{recursive:true,force:true}));
+  const cases=[{word:'贾维斯',text:'贾维斯，帮我看一下。',want:true},{word:'小螃蟹',text:'小螃蟹，帮我看一下。',want:true},{word:'贾维斯',text:'今天天气很好，我们去公园散步。',want:false}];
+  for(let i=0;i<cases.length;i++){const c=cases[i],file=path.join(dir,i+'.wav');await exec('/usr/bin/say',['-v','Tingting','-r','160','--file-format=WAVE','--data-format=LEI16@16000','-o',file,c.text],{timeout:10000});const wave=sherpa.readWave(file),{spotter,stream}=makeSpotter({modelDirectory,word:c.word,sensitivity:'normal'},{sherpa,pinyin});let matched=false;const padded=new Float32Array(wave.samples.length+8000);padded.set(wave.samples);
+    for(let offset=0;offset<padded.length;offset+=1600){stream.acceptWaveform({sampleRate:16000,samples:padded.subarray(offset,offset+1600)});while(spotter.isReady(stream)){spotter.decode(stream);if(spotter.getResult(stream).keyword===c.word){matched=true;spotter.reset(stream);}}}assert.equal(matched,c.want,c.word+' synthetic case '+i);padded.fill(0);wave.samples.fill(0);
+  }
+});
+test('real isolated worker and native addon emit a keyword through Electron-as-node without microphone capture',{skip:!runtime||!modelDirectory||!process.env.CD_WAKE_ELECTRON,timeout:20000},async()=>{
+  const sherpa=require(path.join(runtime,'node_modules/sherpa-onnx-node')),{createWakeEngine}=require('../src/voice/wake-engine'),dir=await fsp.mkdtemp(path.join(os.tmpdir(),'wake-kws-worker-')),wav=path.join(dir,'synthetic.wav'),pcm=path.join(dir,'synthetic.pcm'),capture=path.join(dir,'capture.cjs');let engine;
+  try{await exec('/usr/bin/say',['-v','Tingting','-r','160','--file-format=WAVE','--data-format=LEI16@16000','-o',wav,'贾维斯，帮我看一下。'],{timeout:10000});const wave=sherpa.readWave(wav),samples=new Float32Array(wave.samples.length+8000);samples.set(wave.samples);await fsp.writeFile(pcm,Buffer.from(samples.buffer));samples.fill(0);wave.samples.fill(0);
+    await fsp.writeFile(capture,'#!'+process.execPath+'\n'+`const fs=require('fs');const bytes=fs.readFileSync(${JSON.stringify(pcm)});fs.writeSync(3,'{"type":"ready"}\\n');let offset=0;setInterval(()=>{if(offset<bytes.length){process.stdout.write(bytes.subarray(offset,offset+6400));offset+=6400;}},10);`);await fsp.chmod(capture,0o700);
+    engine=createWakeEngine({runtimeDirectory:runtime,modelDirectory,captureBin:capture,workerPath:path.resolve(__dirname,'../scripts/voice-wake-worker.cjs'),executable:process.env.CD_WAKE_ELECTRON});assert.deepEqual(await engine.inspect(),{ready:true});const events=[];let found;const matched=new Promise(r=>found=r);await engine.start({word:'贾维斯',sensitivity:'normal',onEvent:e=>{events.push(e);if(e.type==='wake')found();}});let timer;try{await Promise.race([matched,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('keyword not received')),5000))]);}finally{clearTimeout(timer);}await engine.stop();assert.deepEqual(events,[{type:'ready'},{type:'wake',word:'贾维斯'}]);
+  }finally{await engine?.stop().catch(()=>{});await fsp.rm(dir,{recursive:true,force:true});}
+});
+test('staggered native streams cover silence-reset misses at 1.45s and 60.7s without keyword or threshold changes',{skip:!runtime||!modelDirectory,timeout:30000},async()=>{
+  const sherpa=require(path.join(runtime,'node_modules/sherpa-onnx-node')),pinyin=require(path.join(runtime,'node_modules/pinyin-pro')).pinyin,{makeSpotter,createStaggeredKws}=require('../scripts/voice-wake-worker.cjs');
+  const dir=await fsp.mkdtemp(path.join(os.tmpdir(),'wake-kws-staggered-'));const arrays=[];
+  try{const cases=[{word:'贾维斯',text:'贾维斯',leads:[0,1.45,60.7],want:true},{word:'小螃蟹',text:'小螃蟹，帮我看一下。',leads:[60.7],want:true},{word:'贾维斯',text:'你好，需要什么帮忙',leads:[60.7],want:false}];
+    for(let i=0;i<cases.length;i++){const c=cases[i],file=path.join(dir,i+'.wav');await exec('/usr/bin/say',['-v','Tingting','-r','160','--file-format=WAVE','--data-format=LEI16@16000','-o',file,c.text],{timeout:10000});const wave=sherpa.readWave(file);arrays.push(wave.samples);
+      for(const lead of c.leads){const samples=new Float32Array(Math.round(lead*16000)+wave.samples.length+16000);arrays.push(samples);samples.set(wave.samples,Math.round(lead*16000));const setup=makeSpotter({modelDirectory,word:c.word,sensitivity:'high'},{sherpa,pinyin});let raw=false;
+        for(let offset=0;offset<samples.length;offset+=1600){setup.stream.acceptWaveform({sampleRate:16000,samples:samples.subarray(offset,offset+1600)});while(setup.spotter.isReady(setup.stream)){setup.spotter.decode(setup.stream);if(setup.spotter.getResult(setup.stream).keyword===c.word){raw=true;setup.spotter.reset(setup.stream);}}}
+        // Pinned single-stream baseline measured at the shipped beam width 8: the wider beam
+        // keeps the 1.45 s silence-reset hypothesis alive (it was lost at 4), while the 60.7 s
+        // lead still needs the staggered streams. Thresholds and keyword are unchanged.
+        if(i===0)assert.equal(raw,lead!==60.7,'pinned single-stream silence-reset baseline at '+lead);
+        const dual=createStaggeredKws({...makeSpotter({modelDirectory,word:c.word,sensitivity:'high'},{sherpa,pinyin}),word:c.word});let matched=false;
+        try{for(let offset=0;offset<samples.length;offset+=1600)matched=dual.accept(samples.subarray(offset,offset+1600))||matched;assert.equal(matched,c.want,c.word+' staggered case '+i+' lead '+lead);}finally{dual.stop();samples.fill(0);}
+      }
+    }
+  }finally{arrays.forEach(a=>a.fill(0));await fsp.rm(dir,{recursive:true,force:true});}
+});
+test('bounded gain retains raw low-volume failures and improves them with the same dual KWS model',{skip:!runtime||!modelDirectory,timeout:45000},async()=>{
+ const sherpa=require(path.join(runtime,'node_modules/sherpa-onnx-node')),pinyin=require(path.join(runtime,'node_modules/pinyin-pro')).pinyin,{makeSpotter,createStaggeredKws,createBoundedGain}=require('../scripts/voice-wake-worker.cjs');assert.equal(typeof createBoundedGain,'function');
+ const dir=await fsp.mkdtemp(path.join(os.tmpdir(),'wake-kws-gain-')),arrays=[];
+ const setup=makeSpotter({modelDirectory,word:'贾维斯',sensitivity:'high'},{sherpa,pinyin});
+ function detect(input,lead,useGain){const dual=createStaggeredKws({spotter:setup.spotter,stream:setup.spotter.createStream(),word:'贾维斯'});let matched=false;const gain=useGain?createBoundedGain(a=>{const hit=dual.accept(a);matched=matched||hit;return hit;}):null,accept=a=>{if(gain)gain.accept(a);else matched=dual.accept(a)||matched;};try{const zero=new Float32Array(1600);for(let off=0;off<lead*16000;off+=1600)accept(zero.subarray(0,Math.min(1600,lead*16000-off)));for(let off=0,i=0;off<input.length;i++){const n=Math.min([641,359,1601,17,1023,959][i%6],input.length-off);accept(input.subarray(off,off+n));off+=n;}for(let i=0;i<11;i++)accept(zero);return matched;}finally{gain?.stop();dual.stop();}}
+ // Expectations re-measured at the shipped beam width 8: the .003 Grandpa row still fails raw
+ // and succeeds through bounded gain, which is the behaviour this test exists to protect.
+ try{const cases=[{voice:'Grandpa (中文（中国大陆）)',text:'贾维斯，帮我看一下。',rows:[{rms:.003,lead:0,raw:false,gain:true},{rms:.015,lead:0,raw:true,gain:true},{rms:.015,lead:60.7,raw:true,gain:true},{rms:.12,lead:0,raw:true,gain:true},{rms:.015,lead:60.7,impulse:true,raw:true,gain:true}]},{voice:'Tingting',text:'贾维斯，帮我看一下。',rows:[{rms:.003,lead:0,raw:true,gain:true},{rms:.12,lead:0,raw:true,gain:true}]},{voice:'Tingting',text:'你好，需要什么帮忙',rows:[{rms:.003,lead:60.7,raw:false,gain:false},{rms:.12,lead:0,raw:false,gain:false}]}];
+  for(let i=0;i<cases.length;i++){const c=cases[i],file=path.join(dir,i+'.wav');await exec('/usr/bin/say',['-v',c.voice,'-r','160','--file-format=WAVE','--data-format=LEI16@16000','-o',file,c.text],{timeout:10000});const wave=sherpa.readWave(file);arrays.push(wave.samples);await fsp.unlink(file);const rms=Math.sqrt(wave.samples.reduce((s,v)=>s+v*v,0)/wave.samples.length);for(const row of c.rows){const input=Float32Array.from(wave.samples,v=>v*row.rms/rms);arrays.push(input);if(row.impulse)input[Math.floor(input.length/2)]=4.2;assert.equal(detect(Float32Array.from(input,v=>Math.max(-1,Math.min(1,v))),row.lead,false),row.raw,JSON.stringify({voice:c.voice,...row,mode:'raw'}));assert.equal(detect(input,row.lead,true),row.gain,JSON.stringify({voice:c.voice,...row,mode:'gain'}));input.fill(0);}}
+  for(const level of [0,.0005,.003,.02]){let seed=0x5eeda11;const input=Float32Array.from({length:160000},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed/4294967296*2-1)*level;});arrays.push(input);assert.equal(detect(input,0,false),false);assert.equal(detect(input,0,true),false);input.fill(0);}
+ }finally{arrays.forEach(a=>a.fill(0));await fsp.rm(dir,{recursive:true,force:true});}
+});

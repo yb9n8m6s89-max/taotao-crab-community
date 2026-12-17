@@ -1,0 +1,154 @@
+{
+  "style.css": {
+    "version": "20261212-desk-487f5c22bc",
+    "sha256": "487f5c22bc86c2ec70a8be43584164250a0848435f457d7e765558a69e7d7801"
+  },
+  "mobile-controls.css": {
+    "version": "20261206-i18n-sync",
+    "sha256": "56cadbf212b8e6f87d939ccb3d318118f80dbb745c3e3c0189ab2bf4415d9b2f"
+  },
+  "voice.css": {
+    "version": "20261206-i18n-sync",
+    "sha256": "33a922552016db2edeab356b58e56e2c8062cfc274540f79c68c0d3474014d79"
+  },
+  "i18n/zh.js": {
+    "version": "20261214-community-f0d85db51b",
+    "sha256": "f0d85db51bcfb1dabc61faf6b5a3a420655e5e079a99a1034cfb76ac2b9cbd2f"
+  },
+  "i18n/en.js": {
+    "version": "20261214-community-cd4ea012b0",
+    "sha256": "cd4ea012b07c7e21713b33c9530dace3a6b3ae5200ca9db90f3b7ece53d22df0"
+  },
+  "i18n/index.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "224eb5950f01d2b024538604573759e28c335649d85d6e810913c935fafae5b6"
+  },
+  "vendor/icons.js": {
+    "version": "20261214-community-4b53ecded4",
+    "sha256": "4b53ecded46a192fd271ab9909454e83a7a517c546e4d7aeffd69982eb322f44"
+  },
+  "vendor/logos.js": {
+    "version": "20261214-community-db4884b66b",
+    "sha256": "db4884b66bc5d236d21e08886ba3cb6025abc58e622d3ac7e2948b8e8ade19ae"
+  },
+  "vendor/marked.umd.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "d7931d1cd7bf727dd756c871637edcc9e0f8538003b927368400ec1ee47a9dd9"
+  },
+  "vendor/purify.min.js": {
+    "version": "20261214-community-a13be6d8a4",
+    "sha256": "a13be6d8a4a810f42894a3112b219d642e403146100afee22d923a0ae9476d64"
+  },
+  "vendor/highlight.min.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "8ab71eb09c51f501e5e25157d9cff100e46cc29bcbfc744d0b746d451fca7f53"
+  },
+  "transport.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "656625d6a8ab4ad4cc05ca30a236b0c689f1b729f981cb0aee32f160e66dd8ad"
+  },
+  "download-client.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "cf3a13be360f04e74b557fedb6772dd556ff3e42d02db7f100b1bc0000e8ea43"
+  },
+  "upload-client.js": {
+    "version": "20261211-group-76fe70b3ff",
+    "sha256": "76fe70b3ff1186fd3210cab060eb795fac73e42b8a68c46e89e2359c938f836f"
+  },
+  "workspace.js": {
+    "version": "20261210-group-web1",
+    "sha256": "10be9e6e2d9e42acbda1877effcf0f73176c9edfbfa495543a26999c9a1d971f"
+  },
+  "reliable-requests.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "197254b390ed6eedebd10da4af966993795275fb78e65925452f32de70b3e75c"
+  },
+  "image-policy.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "5068aa0f685e105dee5a168c50b060e69741fbea5b4718e37d66f76b88bf083c"
+  },
+  "mobile-tools.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "ef3ef5c528e62bf2dd90473f485605b6d5dbdbf010b58229fb0eabad65a8bf32"
+  },
+  "mobile-management.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "69a328de282103a89fcf1f3c232efbd31846292fa61686f3b5387fcb5ed98a8a"
+  },
+  "speech-text.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "a1ac2b2c807de56f9d1eb084b8bf22b7a66b185cb7bf6e02b74be6760ca0de2f"
+  },
+  "voice-speech.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "267a0c4a92f72dbcf01c4493694a6898d1c7749dc72e901657d580060ad8bc60"
+  },
+  "voice-client.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "7bfbc457a1aa9409c8f4494d92ccf3e24d4bf79cd0e55c44e4c82d3af9de9902"
+  },
+  "vendor/voice-stream-source.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "1c51f7fc1f36839d1712b9dc3924d432c597aec98a42df59669d5fb167f0ff77"
+  },
+  "vendor/voice-media.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "95b318fea19254bf7bfbc7562780210344bf085a817f33de8cc6637a9355c2d5"
+  },
+  "voice-audio-client.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "d8e4b2e2aeeef74bf20d29b7974f74efbfcb2b37874cd755b323a7101e9d8a44"
+  },
+  "voice-audio-flow.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "72a783b5140b68526eb4093f7f1a0ec57c6af31b1c617a7f67a3d84b053c392b"
+  },
+  "voice-reply-stream.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "9853224fa421c2d83cf8566fbcbd53ec244dd6f8fe87982d0a1886bff13236fb"
+  },
+  "vendor/voice-orb.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "34b4f55d8751a4d6bb664d4f12cd12cfd598440307e969422fb554fb0c045531"
+  },
+  "voice-panel.js": {
+    "version": "20261206-i18n-sync",
+    "sha256": "8c978519445ce376b07fdfb9b5156becba0770ac2270af8327cea5389f1c6679"
+  },
+  "desktop-panels.js": {
+    "version": "20261214-community-20aa295239",
+    "sha256": "20aa29523989c8bb0beecd35cefbda6735cd5ca73c22f074cdba91227b1c10e0"
+  },
+  "app.js": {
+    "version": "20261214-community-be2649555d",
+    "sha256": "be2649555d7dc44d56c5cd57964f912594cd76ce688aff4703035390a38c00fc"
+  },
+  "vendor/group-chat.css": {
+    "version": "20261214-group-1fa07fb9eb",
+    "sha256": "1fa07fb9eb72a52724fa53048649fee4fecf300f64db249271fd3f299c945922"
+  },
+  "vendor/group-chat.js": {
+    "version": "20261214-group-1f170f2b58",
+    "sha256": "1f170f2b58973fcb265e7f1e8b995def77b07fdb854bea072263201df358cd8b"
+  },
+  "group-chat-client.js": {
+    "version": "20261213-review-a40ec2b3a9",
+    "sha256": "a40ec2b3a99eab3951c79351b268652e257fdad181857c2d8f5207c21e353e51"
+  },
+  "vendor/image-viewer.css": {
+    "version": "20261211-f69ddb53a9",
+    "sha256": "f69ddb53a9226857132340ab31124e4de655e768fce376822708a2176de34b2e"
+  },
+  "vendor/image-viewer.js": {
+    "version": "20261213-review-6f8e33ba36",
+    "sha256": "6f8e33ba364488da81864eb6d3b4279312e0c581e5e934a75b95782c6325aa4c"
+  },
+  "vendor/workbench.js": {
+    "version": "20261213-review-c6558de01c",
+    "sha256": "c6558de01ca80cac349a11e84a90ba89105fef5f6211158eefe99fa2111ddd25"
+  },
+  "vendor/workbench.css": {
+    "version": "20261213-review-5c9aac1367",
+    "sha256": "5c9aac13678c9231f17360bf22a4eb8b210a1bcb78cb8e6ff0b291b7a6003659"
+  }
+}

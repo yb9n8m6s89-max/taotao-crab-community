@@ -1,0 +1,62 @@
+name: Community checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: 'Mac runner for the full test and build job'
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-26
+          - macos-15
+permissions:
+  contents: read
+jobs:
+  local-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix remote/server ci --ignore-scripts --omit=dev
+      - run: npm test
+  macos:
+    # The default avoids the ARM queue. A manual run can test Apple Silicon.
+    runs-on: ${{ inputs.mac_runner || 'macos-26-intel' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix remote/server ci --ignore-scripts --omit=dev
+      - name: Core tests including macOS delivery isolation
+        run: npm test
+      - name: Sandbox and desktop UI
+        run: |
+          export TMPDIR="$(mktemp -d "$RUNNER_TEMP/crab.XXXXXXXX")"
+          export CD_TEST_TMP="$TMPDIR"
+          npm run test:sandbox
+          node --test --test-concurrency=1 tests/group-chat-dock.test.cjs tests/group-project-delivery.test.cjs
+          CD_DATA_DIR="$TMPDIR/phone" node remote/web/check.cjs
+      - name: Build and check local-only image
+        run: |
+          npm run dist
+          node scripts/check-community.cjs --bundle
+          (cd dist && shasum -a 256 -c SHA256SUMS.txt && hdiutil verify *.dmg)

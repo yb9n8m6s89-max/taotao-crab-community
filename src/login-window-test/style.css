@@ -1,0 +1,20 @@
+:root {
+  color-scheme: light dark;
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 38rem; margin: 0 auto; padding: 1.7rem 2rem; }
+h1 { margin: 0 0 .4rem; font-size: 1.5rem; }
+p { margin: 0 0 1.2rem; }
+dl { margin: 1.4rem 0; padding: .9rem 1rem; background: color-mix(in srgb, CanvasText 6%, Canvas); border-radius: .6rem; }
+dl div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); padding: .2rem 0; }
+dt { opacity: .75; }
+dd { margin: 0; overflow-wrap: anywhere; }
+label { display: block; margin-bottom: .35rem; }
+input, button { font: inherit; }
+input { padding: .4rem .55rem; width: 100%; }
+#status { margin: .65rem 0 1rem; min-height: 1.55em; overflow-wrap: anywhere; }
+#status[data-state="error"] { color: light-dark(#a02e22, #ffaaa1); }
+.actions { display: flex; justify-content: flex-end; gap: .5rem; }
+button { padding: .35rem .85rem; }

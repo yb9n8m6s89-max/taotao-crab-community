@@ -1,0 +1,45 @@
+{
+  "name": "taotao-crab",
+  "productName": "桃桃的螃蟹社区版",
+  "version": "1.0.0-beta.3",
+  "description": "桃桃的小螃蟹 — macOS 多助手协作工作台",
+  "main": "src/main.js",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yb9n8m6s89-max/taotao-crab-community.git"
+  },
+  "homepage": "https://github.com/yb9n8m6s89-max/taotao-crab-community",
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test-community.cjs",
+    "predemo": "install-electron",
+    "prestart": "install-electron",
+    "demo": "node scripts/demo-group.cjs",
+    "test:sandbox": "node --test tests/setup-guarded-claude.test.cjs tests/claude-login.test.cjs tests/builtin-browser-mcp.test.cjs tests/builtin-browser-offline-electron.test.cjs tests/guarded-browser-entrances.test.cjs tests/claude-login-window.test.cjs tests/web-chats.test.cjs tests/panel-backend.test.cjs tests/netguard-status.test.cjs tests/claude-updates-main.test.cjs tests/netguard-browser.test.cjs",
+    "diagnose:browser-egress": "node tests/guarded-browser-entrances.test.cjs --measure-live",
+    "icon": "node scripts/make-icon.js",
+    "pack": "node scripts/pack.js",
+    "speech": "zsh scripts/build-speech.sh",
+    "phone-helper": "sh scripts/build-phone-file.sh",
+    "dmg": "node scripts/dmg.js",
+    "dist": "npm run pack && npm run dmg",
+    "prepack": "npm run speech && zsh scripts/build-voice-interrupt.sh && install-electron",
+    "pretest:sandbox": "install-electron"
+  },
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.12.0",
+    "dompurify": "3.5.1",
+    "jose": "6.1.3",
+    "marked": "^15.0.12",
+    "proper-lockfile": "4.1.2",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "electron": "45.7.0"
+  },
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  }
+}

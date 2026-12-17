@@ -1,0 +1,22 @@
+Taotao Crab (桃桃的小螃蟹)
+Copyright (c) 2026 Taotao (https://github.com/yb9n8m6s89-max/taotao-crab-community)
+
+The project code is offered under GNU AGPL version 3 only. See LICENSE for
+the complete terms, including sections 4–6 on conveying copies and section
+13 on offering corresponding source to remote users of modified versions.
+Retain applicable notices and identify changes. The project name and peach
+crab artwork identify this project. Do not imply endorsement by the author
+or any third-party vendor.
+
+Third-party materials retain their own license terms.
+- Electron (MIT) and Chromium notices are copied from the installed runtime.
+- marked (MIT and embedded notices), DOMPurify (Apache-2.0 or MPL-2.0)
+  and highlight.js (BSD-3-Clause) have notices under remote/web/vendor.
+- ws, jose and proper-lockfile carry MIT notices with their packages.
+  Consult each installed package for the complete terms of its dependencies.
+- QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase (MIT), includes
+  a Node adaptation. See src/vendor/QRCode/LICENSE and LICENSE-MIT.
+  QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+
+External command-line clients, model services and optional speech runtimes
+are separately supplied and may have additional terms.

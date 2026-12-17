@@ -1,0 +1,87 @@
+/* 本地阅读工具沿用手机的浅深色变量。 */
+.md, .msg-user .bubble { font-size: var(--chat-font-size,14px); }
+.tool-children .md { font-size: calc(var(--chat-font-size,14px) - 2px); }
+.md pre.has-copy { position: relative; padding-top: 42px; }
+.code-copy, .reply-copy { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); border: 1px solid var(--border); border-radius: 6px; font-size: 11px; background: var(--bg-elev); min-height: 28px; padding: 4px 8px; }
+.code-copy { position: absolute; top: 7px; right: 7px; }
+.code-copy svg, .reply-copy svg { width: 13px; height: 13px; }
+.reply-copy { margin-left: auto; background: transparent; border-color: transparent; }
+.chat-heading > .reading-actions { flex: 0 0 auto; flex-direction: row; display: flex; gap: 4px; align-items: center; }
+.reading-actions button { width: 30px; height: 30px; color: var(--text-2); }
+.quick-replies { display: flex; gap: 7px; padding: 0 0 7px; overflow-x: auto; scrollbar-width: none; }
+.quick-replies[hidden] { display: none; }
+.quick-replies button { padding: 5px 9px; white-space: nowrap; color: var(--text-2); font-size: 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.phone-preferences { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; }
+.phone-preferences button { display: flex; align-items: center; gap: 7px; color: var(--text-2); font-size: 12px; min-height: 34px; }
+.phone-preferences button[aria-pressed="true"] { color: var(--accent); }
+.phone-preferences label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.phone-preferences select { max-width: 90px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-elev); }
+#menu { position: relative; }
+#task-count { position: absolute; right: 0; top: 0; min-width: 15px; height: 15px; border-radius: 10px; padding: 0 3px; background: var(--accent); color: white; font: 9px/15px var(--font); }
+#task-count.has-unread { background: var(--red); }
+#jump-top svg { transform: rotate(180deg); }
+.phone-workspace { display: flex; align-items: center; gap: 10px; padding: 0 20px 10px; color: var(--text-2); font-size: 12px; }
+.phone-workspace[hidden] { display: none; }
+.phone-workspace select { min-width: 0; padding: 8px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; }
+@media (max-width: 767px) { .phone-workspace select { flex: 1; } }
+.conversation-row { display: flex; align-items: center; min-width: 0; }
+.conversation-row .conv-item { flex: 1; min-width: 0; }
+.session-more { flex-shrink: 0; width: 30px; height: 36px; color: var(--text-3); }
+.session-more svg { width: 16px; height: 16px; }
+#load-more-sessions { width: calc(100% - 24px); margin: 12px; justify-content: center; }
+#phone-schedules { width: 100%; margin: 4px 0 10px; justify-content: center; }
+.management-dialog { max-height: min(85dvh,800px); overflow-y: auto; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); }
+.management-dialog .option-heading { padding: 0; }
+.management-body { display: flex; flex-wrap: wrap; gap: 10px; }
+.management-body > p, .management-title { width: 100%; margin: 0 0 8px; font-size: 13px; line-height: 1.7; }
+.management-context { color: var(--text-2); overflow-wrap: anywhere; }
+.management-title { display: flex; flex-direction: column; gap: 8px; }
+.management-title input { padding: 10px; font-size: 16px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-elev); }
+.phone-schedule { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 10px; }
+.phone-schedule h3 { margin: 0 0 8px; font-size: 15px; }
+.phone-schedule p { margin: 4px 0; color: var(--text-2); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.phone-schedule .btn { margin-top: 9px; }
+
+.interface-language { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; font-size:12px; color:var(--text-2); }
+.interface-language select { min-width:0; max-width:60%; padding:6px; border:1px solid var(--border); border-radius:6px; background:var(--bg-elev); color:var(--text); }
+html[lang=en] .brand strong { flex-wrap:wrap; white-space:normal; gap:2px 6px; }
+html[lang=en] .brand-tag { font-size:9px; white-space:normal; line-height:1.35; }
+
+/* Conversations own the drawer; settings temporarily use the same space. */
+#drawer > .drawer-head, #drawer > .sidebar-search, #drawer > .phone-workspace, #drawer > .btn { flex-shrink:0; }
+@media (max-width: 767px) {
+  #drawer > .phone-workspace { padding:0 0 10px; }
+  #drawer:has(#drawer-settings[open]) > :is(.sidebar-search,.phone-workspace,.btn,.drawer-scroll) { display:none; }
+  #drawer:has(#drawer-settings[open]) .drawer-footer { flex:1; min-height:0; margin-top:0; }
+  #drawer-settings[open] { display:flex; flex-direction:column; height:100%; min-height:0; }
+}
+#drawer > #phone-voice-chat { margin-bottom:8px; }
+.drawer-footer { padding-top:8px; margin-top:8px; }
+#drawer-settings > summary { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 10px; font-size:14px; font-weight:550; cursor:pointer; list-style:none; border-radius:10px; }
+#drawer-settings > summary::-webkit-details-marker { display:none; }
+#drawer-settings > summary svg, .setting-row svg { width:18px; height:18px; flex:none; color:var(--text-3); }
+.settings-chevron { margin-left:auto; display:flex; }
+#drawer-settings[open] .settings-chevron { transform:rotate(180deg); }
+#drawer-settings > summary:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+#drawer-settings > summary { flex:none; }
+.drawer-settings-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 0 10px; }
+.drawer-settings-body #usage { padding:10px 10px 16px; }
+.setting-row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; padding:8px 10px; margin:0; width:100%; color:var(--text-2); font-size:12px; border-bottom:1px solid var(--border); }
+.setting-row[hidden] { display:none; }
+.setting-label { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.setting-row select { max-width:150px; min-height:38px; border:1px solid var(--border); border-radius:8px; padding:6px 9px; background:var(--bg-elev); font:inherit; }
+.setting-row .theme-seg { flex:1; max-width:205px; }
+.setting-row .theme-seg button { min-height:38px; font-size:10px; white-space:nowrap; padding:3px 5px; }
+.setting-row #mute-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; text-align:left; font:inherit; }
+.sound-switch { display:flex; align-items:center; flex:none; width:40px; height:24px; padding:3px; border-radius:14px; background:var(--text-3); }
+.sound-switch-knob { width:18px; height:18px; border-radius:50%; background:#fff; }
+#mute-toggle[aria-checked=true] .sound-switch { background:var(--accent); }
+#mute-toggle[aria-checked=true] .sound-switch-knob { transform:translateX(16px); }
+#mute-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+.setting-row #push-toggle { min-width:0; padding:0; gap:10px; }
+.setting-row .push-copy { gap:3px; }
+.setting-link { text-align:left; }
+.setting-link:hover, #drawer-settings > summary:hover { background:var(--sidebar-hover); }
+#phone-schedules.setting-row { justify-content:space-between; margin:0; }
+.setting-row #mute-toggle { padding:0; }
+.setting-row #mute-toggle .i { display:flex; }

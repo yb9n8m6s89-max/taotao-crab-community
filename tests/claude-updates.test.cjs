@@ -1,0 +1,45 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {createClaudeUpdates}=require('../src/claude-updates');
+function fixture(t,options={}){
+ const root=fs.mkdtempSync(path.join(process.env.CD_TEST_TMP||os.tmpdir(),'cli-updates-')),dir=path.join(root,'versions');fs.mkdirSync(dir);fs.writeFileSync(path.join(dir,'2.1.310'),'OLD',{mode:0o700});let busy=true,checks=0;
+ const service=createClaudeUpdates({versionsDir:dir,tempRoot:root,currentVersion:()=> '2.1.310',occupied:()=>busy?1:0,fetchImpl:async()=>new Response('2.1.312'),downloadImpl:async({destination})=>{assert.equal(path.basename(path.dirname(path.dirname(destination))),'.staging');fs.writeFileSync(destination,'VERIFIED',{mode:0o700});},checkImpl:async()=>{checks++;return{ok:true,failures:[]};},verifyImpl:async()=>{},...options});
+ t.after(()=>{service.stop();fs.rmSync(root,{recursive:true,force:true});});return{s:service,root,dir,setBusy:v=>busy=v,checks:()=>checks};
+}
+test('16.2 fixed official latest check is metadata-only, malformed or offline checks stay quiet',async t=>{
+ const urls=[],f=fixture(t,{fetchImpl:async(url,opts)=>{urls.push([url,opts]);return new Response('2.1.312\n');}});assert.equal((await f.s.checkOnce()).latest,'2.1.312');assert.match(urls[0][0],/^https:\/\/downloads.claude.ai\/claude-code-releases\/latest$/);assert.equal(urls[0][1].redirect,'error');assert.equal(urls[0][1].headers,undefined);
+ const bad=fixture(t,{fetchImpl:async()=>{throw Error('secret-body');}});assert.equal((await bad.s.checkOnce()).error,null);assert.equal(bad.s.status().latest,null);
+});
+test('16.3 verified staging is hidden until idle; switch and rollback preserve all native files',async t=>{
+ const f=fixture(t),events=[];f.s.subscribe(s=>events.push(s));await f.s.checkOnce();await f.s.update();assert.equal(f.checks(),1);assert.equal(f.s.status().phase,'waiting');assert.equal(f.s.status().waiting,1);assert.equal(fs.existsSync(path.join(f.dir,'2.1.312')),false);assert.equal(f.s.status().current,'2.1.310');
+ f.setBusy(false);await f.s.drain();assert.equal(f.s.status().current,'2.1.312');assert.equal(fs.lstatSync(path.join(f.dir,'2.1.312')).isFile(),true);assert.equal(fs.readFileSync(path.join(f.dir,'.pinned-version'),'utf8').trim(),'2.1.312');assert.equal(fs.readFileSync(path.join(f.dir,'2.1.310'),'utf8'),'OLD');
+ f.setBusy(true);await f.s.rollback();assert.equal(f.s.status().current,'2.1.312');f.setBusy(false);await f.s.drain();assert.equal(f.s.status().current,'2.1.310');assert.equal(fs.existsSync(path.join(f.dir,'2.1.312')),true);assert.ok(events.some(s=>s.phase==='verifying'));assert.ok(events.some(s=>s.current==='2.1.312'));
+});
+test('16.3 failed or crashed selfcheck never publishes a numeric executable, error logs contain codes only',async t=>{
+ for(const throws of [false,true]){const logs=[],f=fixture(t,{checkImpl:async()=>{if(throws)throw Error('SENSITIVE CONTENT');return{ok:false,failures:['CLI_INITIALIZE_TIMEOUT']};},log:(...a)=>logs.push(a)});f.setBusy(false);await f.s.checkOnce();await f.s.update();assert.equal(f.s.status().phase,'failed');assert.equal(f.s.status().current,'2.1.310');assert.equal(fs.existsSync(path.join(f.dir,'2.1.312')),false);assert.deepEqual(fs.readdirSync(path.join(f.dir,'.staging')),[]);assert.doesNotMatch(JSON.stringify([f.s.status(),logs]),/SENSITIVE/);}
+});
+test('16.3 duplicate update is fenced; stop during download cannot publish late results',async t=>{
+ let finish;const gate=new Promise(r=>finish=r),f=fixture(t,{downloadImpl:async({destination})=>{await gate;fs.writeFileSync(destination,'VERIFIED',{mode:0o700});}});f.setBusy(false);await f.s.checkOnce();const pending=f.s.update();await assert.rejects(f.s.update(),/CLI_UPDATE_BUSY/);f.s.stop();finish();await pending;assert.equal(fs.existsSync(path.join(f.dir,'2.1.312')),false);assert.equal(f.s.status().current,'2.1.310');
+});
+test('16.3 publish refuses an existing executable and invalid rollback targets',async t=>{
+ const f=fixture(t);await f.s.checkOnce();await f.s.update();fs.writeFileSync(path.join(f.dir,'2.1.312'),'FOREIGN');f.setBusy(false);await f.s.drain();assert.equal(f.s.status().phase,'failed');assert.equal(f.s.status().current,'2.1.310');assert.equal(fs.readFileSync(path.join(f.dir,'2.1.312'),'utf8'),'FOREIGN');await assert.rejects(f.s.rollback(),/CLI_NO_PREVIOUS/);
+});
+test('16.3a restart and watched pin changes select only installed regular executable native files',async t=>{
+ const f=fixture(t);f.setBusy(false);fs.writeFileSync(path.join(f.dir,'2.1.311'),'PIN',{mode:0o700});fs.writeFileSync(path.join(f.dir,'.pinned-version'),'2.1.311\n');assert.equal(f.s.refresh().current,'2.1.311');assert.equal(f.s.selectedPath(),path.join(f.dir,'2.1.311'));fs.writeFileSync(path.join(f.dir,'.pinned-version'),'../../secret');assert.equal(f.s.refresh().current,'2.1.311');
+ fs.symlinkSync('/bin/sh',path.join(f.dir,'2.1.313'));fs.writeFileSync(path.join(f.dir,'.pinned-version'),'2.1.313');assert.equal(f.s.refresh().current,'2.1.311');
+});
+test('16.3 persisted previous native version survives service restart for rollback',async t=>{
+ const f=fixture(t);f.setBusy(false);await f.s.checkOnce();await f.s.update();const next=createClaudeUpdates({versionsDir:f.dir,tempRoot:f.root,currentVersion:()=> '2.1.312',occupied:()=>0,checkImpl:async()=>({ok:true}),verifyImpl:async()=>{}});t.after(()=>next.stop());assert.equal(next.refresh().current,'2.1.312');assert.equal(next.status().previous,'2.1.310');await next.rollback();assert.equal(next.status().current,'2.1.310');
+});
+test('16.3 failed pin transaction removes only its own just-published binary and preserves original',async t=>{
+ const f=fixture(t);await f.s.checkOnce();await f.s.update();fs.mkdirSync(path.join(f.dir,'.previous-version'));f.setBusy(false);await f.s.drain();assert.equal(f.s.status().phase,'failed');assert.equal(fs.existsSync(path.join(f.dir,'2.1.312')),false);assert.equal(fs.readFileSync(path.join(f.dir,'2.1.310'),'utf8'),'OLD');
+});
+test('D6 update → rollback → update re-verifies the installed native version without another download',async t=>{
+ let downloads=0,signatures=0;const f=fixture(t,{downloadImpl:async({destination})=>{downloads++;fs.writeFileSync(destination,'VERIFIED',{mode:0o700});},verifyImpl:async()=>{signatures++;}});f.setBusy(false);await f.s.checkOnce();await f.s.update();assert.equal(f.s.status().current,'2.1.312');await f.s.rollback();assert.equal(f.s.status().current,'2.1.310');assert.equal(f.s.status().latestInstalled,true);await f.s.update();assert.equal(f.s.status().current,'2.1.312');assert.equal(downloads,1);assert.equal(signatures,2);assert.equal(f.checks(),3);
+});
+test('D7 startup removes only orphan release directories, never numeric versions, links or another running owner',t=>{
+ const f=fixture(t),stage=path.join(f.dir,'.staging'),outside=path.join(f.root,'outside');fs.mkdirSync(stage);fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,'keep'),'keep');for(const name of ['release-old','other','release-live'])fs.mkdirSync(path.join(stage,name));fs.writeFileSync(path.join(stage,'release-old','claude'),'partial');fs.symlinkSync(outside,path.join(stage,'release-old','nested-link'));fs.symlinkSync(outside,path.join(stage,'release-link'));fs.writeFileSync(path.join(stage,'release-live','owner.json'),JSON.stringify({pid:process.pid}));f.s.start();assert.equal(fs.existsSync(path.join(stage,'release-old')),false);assert.equal(fs.existsSync(path.join(stage,'other')),true);assert.equal(fs.lstatSync(path.join(stage,'release-link')).isSymbolicLink(),true);assert.equal(fs.existsSync(path.join(stage,'release-live')),true);assert.equal(fs.readFileSync(path.join(outside,'keep'),'utf8'),'keep');assert.equal(fs.readFileSync(path.join(f.dir,'2.1.310'),'utf8'),'OLD');
+});
+test('startup without any staging directory is normal and logs no cleanup failure',t=>{const logs=[];const f=fixture(t,{log:(...a)=>logs.push(a.join(' '))});assert.equal(fs.existsSync(path.join(f.dir,'.staging')),false);f.s.start();assert.equal(logs.some(l=>l.includes('CLI_STAGING_CLEANUP_FAILED')),false);});
+test('D7 a staging-directory symlink is never traversed or cleaned',t=>{const f=fixture(t),outside=path.join(f.root,'foreign');fs.mkdirSync(outside);fs.mkdirSync(path.join(outside,'release-keep'));fs.symlinkSync(outside,path.join(f.dir,'.staging'));f.s.start();assert.equal(fs.existsSync(path.join(outside,'release-keep')),true);});
+test('D9 an unmanaged or missing old version is never recorded/offered as a rollback target',async t=>{const f=fixture(t);fs.unlinkSync(path.join(f.dir,'2.1.310'));f.setBusy(false);await f.s.checkOnce();await f.s.update();assert.equal(f.s.status().current,'2.1.312');assert.equal(f.s.status().previous,null);assert.equal(fs.existsSync(path.join(f.dir,'.previous-version')),false);await assert.rejects(f.s.rollback(),/CLI_NO_PREVIOUS/);const g=fixture(t);g.setBusy(false);await g.s.checkOnce();await g.s.update();fs.unlinkSync(path.join(g.dir,'2.1.310'));assert.equal(g.s.status().previous,null);await assert.rejects(g.s.rollback(),/CLI_NO_PREVIOUS/);});
