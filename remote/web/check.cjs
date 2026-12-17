@@ -1069,9 +1069,16 @@ await (async () => {
   const cssDOM=new BrowserDOM('<style>'+fs.readFileSync(path.join(root,'style.css'),'utf8')+'</style><span class="tstat"><span class="spinner"></span></span>');
   const spinner=cssDOM.window.getComputedStyle(cssDOM.window.document.querySelector('.spinner'));
   assert.equal(spinner.display,'block'); // flex 子项在 Chromium 中会 blockify。
-   assert.equal(spinner.width,'13px'); assert.equal(spinner.height,'13px'); assert.equal(spinner.borderRadius,'50%');
-  assert.match(spinner.animation,/spin/);
+  assert.equal(spinner.width,'13px'); assert.equal(spinner.height,'13px'); assert.equal(spinner.borderRadius,'50%');
   const cssRules=[...cssDOM.window.document.styleSheets[0].cssRules];
+  const query='(prefers-reduced-motion: reduce)';
+  const reduced=cssDOM.window.matchMedia(query).matches;
+  assert.equal(spinner.animationName,reduced?'none':'spin','spinner must respect system motion settings');
+  // Exercise the other preference in this disposable iframe only. Keep the CSS declarations intact.
+  const motionRules=cssRules.filter(rule=>rule.media?.mediaText===query);
+  assert.ok(motionRules.length,'missing reduced-motion rules');
+  for (const rule of motionRules) rule.media.mediaText=reduced?'not all':'all';
+  assert.equal(spinner.animationName,reduced?'spin':'none','spinner must support both motion modes');
   const tablet=cssRules.find(r=>r.conditionText==='(min-width: 768px)');
   const desktop=cssRules.find(r=>r.conditionText==='(min-width: 1200px)');
   assert.ok(tablet); assert.ok(desktop);
@@ -1080,7 +1087,7 @@ await (async () => {
     assert.ok(styles.some(s=>s.height==='44px' || s.minHeight==='44px' || s.getPropertyValue('min-height')==='44px'),selector+' must have a 44px touch target');
   }
   cssDOM.window.close();
-  pass('CSS 解析、spinner 方形盒子/圆角/旋转、平板 44px 触控尺寸声明（非渲染验收）');
+  pass('CSS 解析、spinner 方形盒子/圆角/正常旋转与减少动态效果、平板 44px 触控尺寸声明（非渲染验收）');
 
   for (const [source, copy] of [['../../src/renderer/workbench.js','vendor/workbench.js'],['../../src/renderer/workbench.css','vendor/workbench.css'],['../../src/renderer/image-viewer.js','vendor/image-viewer.js'],['../../src/renderer/image-viewer.css','vendor/image-viewer.css'],['../../src/renderer/voice-media.js','vendor/voice-media.js'],['../../src/renderer/voice-stream-source.js','vendor/voice-stream-source.js'],['../../src/renderer/logos.js','vendor/logos.js'],['../../src/renderer/group-chat.js','vendor/group-chat.js'],['../../src/renderer/group-chat.css','vendor/group-chat.css'],['../../node_modules/marked/lib/marked.umd.js','vendor/marked.umd.js'],['../../node_modules/dompurify/dist/purify.min.js','vendor/purify.min.js']]) assert.deepEqual(fs.readFileSync(path.resolve(root,source)),fs.readFileSync(path.join(root,copy)));
   const iconSource={window:{}}, iconCopy={window:{}};
