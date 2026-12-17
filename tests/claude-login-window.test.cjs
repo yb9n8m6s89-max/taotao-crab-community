@@ -122,6 +122,15 @@ async function exercise(profile, mode, proxyPort) {
     const js = code => wc.executeJavaScript(code);
     const waitState = wanted => until(async () =>
       wc.getURL().includes('/login-window-test/') && await js("document.querySelector('#status')?.dataset.state") === wanted, wanted);
+    // A title change can synchronously destroy the renderer before its click
+    // acknowledgement reaches the test. Only the owner can confirm the result.
+    const click = async selector => {
+      try {
+        await js("document.querySelector(" + JSON.stringify(selector) + ").click()");
+      } catch (error) {
+        if (!child.isDestroyed() || !/Render frame was disposed before the request completed/.test(error.message)) throw error;
+      }
+    };
     let metrics;
     if (mode !== 'cold') {
       await waitState('ready');
@@ -139,7 +148,7 @@ async function exercise(profile, mode, proxyPort) {
         assert.equal(String((await disconnected)[0]).trim(), 'disconnected');
         process.stdin.pause();
       }
-      await js(mode === 'cancel' ? "document.querySelector('#cancel').click()" : "document.querySelector('#submit').click()");
+      await click(mode === 'cancel' ? '#cancel' : '#submit');
     }
     if (mode === 'cold' || mode === 'mismatch') {
       await waitState('error');
@@ -152,16 +161,9 @@ async function exercise(profile, mode, proxyPort) {
         assert.match(failure.error, /PROXY_CONNECTION_FAILED/);
       }
       if (mode === 'cold') assert.equal(await js("document.querySelector('#submit').disabled"), true);
-      await js("document.querySelector('#cancel').click()");
+      await click('#cancel');
     }
-    await until(async () => {
-      if (child.isDestroyed()) return true;
-      if (mode === 'online') {
-        const error = await js("document.querySelector('#status[data-state=error]')?.textContent");
-        assert.ok(!error, 'successful form was rejected: ' + error);
-      }
-      return child.isDestroyed();
-    }, 'the form to close and return its result');
+    await until(() => child.isDestroyed(), 'the form to close and return its result');
     const result = await reply;
     if (mode === 'online') {
       assert.equal(result.status, 'complete');
